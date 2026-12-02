@@ -129,30 +129,8 @@ if __name__ == '__main__':
 
 把三个角色记在心里：**你（老板 `bot.py`）**、**Pydantic AI（跑腿+质检大总管）**、**Gemini（云端外包员工，只会打字不会跑 Python）**。
 
-```mermaid
-flowchart TD
-    S0["准备阶段: 创建 Agent(output_type=Reply)<br/>把 Reply 翻译成工具说明 final_result (JSON Schema)"]
-    S1["1. UserPromptNode (打包消息)<br/>把用户文字装入【消息1: ModelRequest】"]
-    S2["2. ModelRequestNode (发快递给 Gemini)<br/>寄出三件套: 指令与当前时间 + 用户消息 + final_result 说明书"]
-    S3["Gemini 返回【消息2: ModelResponse】<br/>不是闲聊文字，而是调用 final_result 的 JSON 参数<br/>(注意: 此时 due 还是普通字符串)"]
-    S4{"3. CallToolsNode (质检口)<br/>用 Pydantic 按 Reply 检查并转换参数"}
-    OK["校验通过!<br/>1. due 字符串转为真正的 datetime 对象<br/>2. 补上【消息3: 回执】Final result processed<br/>3. 返回 End(Reply) 结束循环"]
-    OUT["回到 bot.py: 拿到强类型 Reply 对象<br/>result.output.due 可直接拿来计算"]
-    ERR{"校验失败!<br/>(如 due='tomorrow at 3pm')<br/>是否超过重试上限 (默认1次)?"}
-    RETRY["接住报错不崩溃<br/>把具体错因打包为 retried 回音<br/>下一站重新指回 ModelRequestNode"]
-    FAIL["超出上限: 抛出异常终止运行"]
-
-    S0 --> S1
-    S1 --> S2
-    S2 --> S3
-    S3 --> S4
-    S4 -- "合格" --> OK
-    OK --> OUT
-    S4 -- "不合格" --> ERR
-    ERR -- "未超限 (第1次错)" --> RETRY
-    RETRY --> S2
-    ERR -- "已超限 (连错2次)" --> FAIL
-```
+![Excalidraw 白板图](../../assets/ep01a-typed-result/diagram-mx5tniau.excalidraw.svg)
+<!-- mdtool-origin-mermaid:Zmxvd2NoYXJ0IFREDQogICAgUzBbIuWHhuWkh+mYtuautTog5Yib5bu6IEFnZW50KG91dHB1dF90eXBlPVJlcGx5KTxici8+5oqKIFJlcGx5IOe/u+ivkeaIkOW3peWFt+ivtOaYjiBmaW5hbF9yZXN1bHQgKEpTT04gU2NoZW1hKSJdDQogICAgUzFbIjEuIFVzZXJQcm9tcHROb2RlICjmiZPljIXmtojmga8pPGJyLz7miornlKjmiLfmloflrZfoo4XlhaXjgJDmtojmga8xOiBNb2RlbFJlcXVlc3TjgJEiXQ0KICAgIFMyWyIyLiBNb2RlbFJlcXVlc3ROb2RlICjlj5Hlv6vpgJLnu5kgR2VtaW5pKTxici8+5a+E5Ye65LiJ5Lu25aWXOiDmjIfku6TkuI7lvZPliY3ml7bpl7QgKyDnlKjmiLfmtojmga8gKyBmaW5hbF9yZXN1bHQg6K+05piO5LmmIl0NCiAgICBTM1siR2VtaW5pIOi/lOWbnuOAkOa2iOaBrzI6IE1vZGVsUmVzcG9uc2XjgJE8YnIvPuS4jeaYr+mXsuiBiuaWh+Wtl++8jOiAjOaYr+iwg+eUqCBmaW5hbF9yZXN1bHQg55qEIEpTT04g5Y+C5pWwPGJyLz4o5rOo5oSPOiDmraTml7YgZHVlIOi/mOaYr+aZrumAmuWtl+espuS4sikiXQ0KICAgIFM0eyIzLiBDYWxsVG9vbHNOb2RlICjotKjmo4Dlj6MpPGJyLz7nlKggUHlkYW50aWMg5oyJIFJlcGx5IOajgOafpeW5tui9rOaNouWPguaVsCJ9DQogICAgT0tbIuagoemqjOmAmui/hyE8YnIvPjEuIGR1ZSDlrZfnrKbkuLLovazkuLrnnJ/mraPnmoQgZGF0ZXRpbWUg5a+56LGhPGJyLz4yLiDooaXkuIrjgJDmtojmga8zOiDlm57miafjgJFGaW5hbCByZXN1bHQgcHJvY2Vzc2VkPGJyLz4zLiDov5Tlm54gRW5kKFJlcGx5KSDnu5PmnZ/lvqrnjq8iXQ0KICAgIE9VVFsi5Zue5YiwIGJvdC5weTog5ou/5Yiw5by657G75Z6LIFJlcGx5IOWvueixoTxici8+cmVzdWx0Lm91dHB1dC5kdWUg5Y+v55u05o6l5ou/5p2l6K6h566XIl0NCiAgICBFUlJ7IuagoemqjOWksei0pSE8YnIvPijlpoIgZHVlPSd0b21vcnJvdyBhdCAzcG0nKTxici8+5piv5ZCm6LaF6L+H6YeN6K+V5LiK6ZmQICjpu5jorqQx5qyhKT8ifQ0KICAgIFJFVFJZWyLmjqXkvY/miqXplJnkuI3ltKnmuoM8YnIvPuaKiuWFt+S9k+mUmeWboOaJk+WMheS4uiByZXRyaWVkIOWbnumfszxici8+5LiL5LiA56uZ6YeN5paw5oyH5ZueIE1vZGVsUmVxdWVzdE5vZGUiXQ0KICAgIEZBSUxbIui2heWHuuS4iumZkDog5oqb5Ye65byC5bi457uI5q2i6L+Q6KGMIl0NCg0KICAgIFMwIC0tPiBTMQ0KICAgIFMxIC0tPiBTMg0KICAgIFMyIC0tPiBTMw0KICAgIFMzIC0tPiBTNA0KICAgIFM0IC0tICLlkIjmoLwiIC0tPiBPSw0KICAgIE9LIC0tPiBPVVQNCiAgICBTNCAtLSAi5LiN5ZCI5qC8IiAtLT4gRVJSDQogICAgRVJSIC0tICLmnKrotoXpmZAgKOesrDHmrKHplJkpIiAtLT4gUkVUUlkNCiAgICBSRVRSWSAtLT4gUzINCiAgICBFUlIgLS0gIuW3sui2hemZkCAo6L+e6ZSZMuasoSkiIC0tPiBGQUlM -->
 
 ---
 
