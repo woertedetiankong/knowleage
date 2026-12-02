@@ -1,0 +1,10 @@
+# 本地 AI 技术知识库地图
+
+> 本文件是整个知识库的导航索引（借鉴 Anthropic `knowledge-wiki` 规范）。在 Antigravity / Claude Code / Codex 中输入 `/wiki` 时，AI 会先读此索引决定**增量合并**还是**新建**；积累较多后运行 `/wiki organize` 执行全库去重、归类与内链修复。
+
+## 工作流与指南
+- [[getting-started]] — 跨三端 `/wiki` 沉淀、双向内链、Mermaid 在线改图与一键导出可编辑 Word 的实战说明（`topics/getting-started.md`）
+
+## AI Agent 与 Pydantic AI
+- [[ep01a-typed-result]] — Pydantic AI 常驻助理第 1a 集通俗学习笔记：32 行代码逐行大白话、`output_type` 转 `final_result` 伪装函数机制、三节点循环与自动校验重试（`topics/pydantic-ai/ep01a-typed-result.md`）
+
