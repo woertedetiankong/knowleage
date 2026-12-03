@@ -7,4 +7,5 @@
 
 ## AI Agent 与 Pydantic AI
 - [[ep01a-typed-result]] — Pydantic AI 常驻助理第 1a 集通俗学习笔记：32 行代码逐行大白话、`output_type` 转 `final_result` 伪装函数机制、三节点循环与自动校验重试（`topics/pydantic-ai/ep01a-typed-result.md`）
+- [[ep01b-telegram-polling]] — Pydantic AI 常驻助理第 1b 集通俗学习笔记：Telegram 长轮询（30s/40s 双闹钟）、队列与 `offset` 签收三本账、38 行异步代码逐行符号拆解与三大验证实验（`topics/pydantic-ai/ep01b-telegram-polling.md`）
 
