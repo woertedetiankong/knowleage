@@ -28,16 +28,16 @@ source: Antigravity
 
 ```mermaid
 sequenceDiagram
-    participant U as "你的手机 (Telegram App)"
-    participant T as "Telegram 服务器 (快递驿站)"
-    participant B as "你电脑里的 bot.py (机器人程序)"
-    participant G as "Gemini 大模型 (大脑)"
+    participant U as 你的手机 (Telegram App)
+    participant T as Telegram 服务器 (快递驿站)
+    participant B as 你电脑里的 bot.py (机器人程序)
+    participant G as Gemini 大模型 (大脑)
 
-    U->>T: 1. 发消息 "提醒我明天找牙医"
+    U->>T: 1. 发消息：提醒我明天找牙医
     Note over T: 放入待取件队列，贴上流水号 update_id=500
 
-    B->>T: 2. getUpdates(offset=0, timeout=30) "有新快递吗?"
-    T-->>B: 3. 返回 #500 (此时驿站队列里还没删!)
+    B->>T: 2. getUpdates(offset=0, timeout=30) 有新快递吗？
+    T-->>B: 3. 返回 500 号消息（此时驿站队列里还没删！）
 
     B->>G: 4. await agent.run("提醒我明天找牙医")
     G-->>B: 5. 返回强类型 Reply 对象
@@ -45,8 +45,8 @@ sequenceDiagram
     B->>T: 6. sendMessage(chat_id=111, text=Reply.text)
     T-->>U: 7. 手机收到回复
 
-    B->>T: 8. getUpdates(offset=501, timeout=30) "500办完了，要501以后的"
-    Note over T: 看到 offset=501 > 500，把 #500 从待取件队列清除 ✓
+    B->>T: 8. getUpdates(offset=501, timeout=30) 500号办完了，要501以后的
+    Note over T: 看到 offset=501 大于 500，把 500 号从待取件队列清除 ✓
 ```
 
 ---
