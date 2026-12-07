@@ -221,6 +221,12 @@ flowchart TD
 4. **消息 #4（模型 → 你）**：`ModelResponse` — `ToolCallPart('final_result', {'kind': 'chat', 'text': '...'})`。
 5. **消息 #5（框架记账）**：`ModelRequest` — `ToolReturnPart('final_result', 'Final result processed.')`（盖章收工）。
 
+> [!NOTE] 为什么非要多出第 5 条消息？（“括号配对”铁规矩）
+> 第 5 条消息**不会再发网络请求（不花钱、不耗时）**，只是 Pydantic AI 在本地顺手补进历史列表末尾的一张回执（[1a 集 07:17](https://buildautonomy.dev/zh/courses/pydantic-ai/ep01a?t=443)、[3a 集 05:56](https://buildautonomy.dev/zh/courses/pydantic-ai/ep03a?t=356)）。
+> - 大模型 API 要求**每一次函数调用 `ToolCallPart`（左括号 `(`）都必须紧跟一个对应的返回结果 `ToolReturnPart`（右括号 `)`）**，不能悬在半空没人回应。
+> - 因为我们用了 `output_type=Reply`，第 4 条消息 `final_result` 在模型眼里也是一个打开的左括号 `(`：`#2 list_events (` ↔ `#3 日历结果 )`，`#4 final_result (` ↔ **`#5 "Final result processed." )`**。
+> - 如果不补第 5 条，等到以后做多轮对话（3a 集“接着聊”）把历史记录传回去时，API 看到上一次 `final_result` 没收到回音就会直接报错拒答！
+
 > **工具设计的威力**（[视频 10:24](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02a?t=624)）：如果问“**这周**我的日历上有什么？”，因为 `list_events(start, end)` 接收的是**日期区间**，模型会只调用 **1 次** `list_events(周一, 周日)`，同样只需 **2 次请求**（而不是傻傻调用 7 次）。
 
 ### 3. `.ics` 日历文件：为什么必须用 `icalendar` + `recurring_ical_events` 两个库？
