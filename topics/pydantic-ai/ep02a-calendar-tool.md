@@ -67,7 +67,21 @@ sequenceDiagram
     B-->>U: 8. poll_once() 发送 Reply.text 到手机
 ```
 
-### 2. 跟着课程走完 8 站（含视频定位）
+### 2. Pydantic AI 三节点循环图（为什么走 2 趟 & 同一条“回头的箭头”）
+
+```mermaid
+flowchart TD
+    U["用户发消息：明天我的日历上有什么？"] --> MRN["① ModelRequestNode<br/>带上：历史消息 + 当前时间 + 2 个工具菜单"]
+    MRN --> LLM["Gemini 大模型<br/>(手脚被绑，不能跑代码，只能点菜)"]
+    LLM -->|"返回 ToolCallPart"| CTN{"② CallToolsNode<br/>判断点的是哪道菜？"}
+    CTN -->|"final_result (输出工具)"| END["③ End 运行结束<br/>校验 Reply → 发回 Telegram"]
+    CTN -->|"list_events (普通工具)"| VAL["先安检：Pydantic 校验参数<br/>2026-11-27 → date 对象"]
+    VAL --> EXEC["再干活：await list_events()<br/>下载 .ics → 展开周会 → 排序"]
+    EXEC --> RET["打包 ToolReturnPart (success)<br/>沿同一条回头的箭头绕回下一轮"]
+    RET --> MRN
+```
+
+### 3. 跟着课程走完 8 站（含视频定位）
 
 - **第 1 站**（[02:50](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02a?t=170)）：`bot.py` 只新增不到 40 行代码（`Event`、`to_local`、`fetch_calendar`、`@agent.tool_plain list_events`），函数体内完全不知道大模型的存在。
 - **第 2 站**（[03:49](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02a?t=229)）：`Agent.tool_plain()` → `FunctionToolset.add_function()` → `function_schema()` 扫描函数签名和 docstring，生成 **名称 + 描述 + JSON Schema + 参数校验器**。
@@ -84,6 +98,57 @@ sequenceDiagram
 
 ### 1. 模型到底能看到我函数的哪些部分？
 
+```svg
+<svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="820" height="330" rx="12" fill="#f8fafc"/>
+
+  <!-- 左卡：你写的 Python 代码 -->
+  <rect x="20" y="16" width="360" height="298" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <text x="36" y="40" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">你写在 bot.py 里的 Python 代码</text>
+
+  <!-- 绿色可见区 -->
+  <rect x="32" y="52" width="336" height="148" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.6"/>
+  <text x="44" y="72" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">✓ 模型可见（会被扫描翻译成菜单）</text>
+  <text x="44" y="94" font-family="monospace" font-size="11.5" fill="#1e293b">@agent.tool_plain</text>
+  <text x="44" y="112" font-family="monospace" font-size="11.5" fill="#1e293b">async def list_events(start: date, end: date):</text>
+  <text x="44" y="132" font-family="monospace" font-size="11" fill="#0f766e">    """List the events on the owner's calendar</text>
+  <text x="44" y="148" font-family="monospace" font-size="11" fill="#0f766e">    from start to end, both days included.</text>
+  <text x="44" y="166" font-family="monospace" font-size="11" fill="#0f766e">    Args: start: First day / end: Last day"""</text>
+  <text x="44" y="188" font-family="sans-serif" font-size="11" fill="#047857">函数名 + docstring + 类型标注 = 全部接口</text>
+
+  <!-- 红色不可见区 -->
+  <rect x="32" y="210" width="336" height="92" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="44" y="230" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">✗ 模型完全看不到（只在你本地电脑执行）</text>
+  <text x="44" y="250" font-family="monospace" font-size="11" fill="#64748b">    calendar = Calendar.from_ical(await ...)</text>
+  <text x="44" y="268" font-family="monospace" font-size="11" fill="#64748b">    events = recurring_ical_events.of(...)</text>
+  <text x="44" y="286" font-family="monospace" font-size="11" fill="#64748b">    return sorted(events, key=...)</text>
+
+  <!-- 中间转换箭头 -->
+  <path d="M382 126 L434 126" stroke="#10b981" stroke-width="2.5" fill="none"/>
+  <path d="M426 120 L436 126 L426 132" stroke="#10b981" stroke-width="2.5" fill="none"/>
+  <text x="383" y="114" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#047857">扫描翻译</text>
+
+  <!-- 右卡：模型真正收到的 JSON 说明书 -->
+  <rect x="440" y="16" width="360" height="298" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="456" y="40" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">模型真正看到的：JSON 说明书</text>
+
+  <rect x="452" y="52" width="336" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="464" y="74" font-family="monospace" font-size="11.5" font-weight="bold" fill="#1d4ed8">name: "list_events"</text>
+  <text x="464" y="96" font-family="monospace" font-size="11" fill="#334155">description: "List the events on ..."</text>
+  <text x="464" y="118" font-family="monospace" font-size="11" font-weight="bold" fill="#334155">parameters (JSON Schema):</text>
+  <text x="464" y="138" font-family="monospace" font-size="11" fill="#0f766e">  start: { type: "string", format: "date",</text>
+  <text x="464" y="154" font-family="monospace" font-size="11" fill="#0f766e">           description: "The first day." }</text>
+  <text x="464" y="176" font-family="monospace" font-size="11" fill="#0f766e">  end:   { type: "string", format: "date",</text>
+  <text x="464" y="192" font-family="monospace" font-size="11" fill="#0f766e">           description: "The last day." }</text>
+
+  <!-- 底部校验器提示 -->
+  <rect x="452" y="226" width="336" height="76" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="464" y="248" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">顺手副产物：自动生成 1 个门卫（校验器）</text>
+  <text x="464" y="270" font-family="sans-serif" font-size="11.5" fill="#334155">模型传回的 JSON 参数先过门卫安检，确认合法并</text>
+  <text x="464" y="288" font-family="sans-serif" font-size="11.5" fill="#334155">转成 Python date 后，才会真正执行你的函数。</text>
+</svg>
+```
+
 | 函数组成 | 模型看得到吗？ | 实际作用 |
 |---|---|---|
 | 函数名（`list_events`） | ✅ 看得到 | 工具的名字 |
@@ -92,6 +157,60 @@ sequenceDiagram
 | 函数体里的 Python 实现代码 | ❌ **完全看不到** | 永远只在你自己的电脑里跑 |
 
 ### 2. 为什么 1 次问话 = “2 次请求、第 2 次带 3 条消息、结束共 5 条消息”？
+
+```svg
+<svg viewBox="0 0 820 285" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="820" height="285" rx="12" fill="#f8fafc"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">5 条消息时间轴：一眼看清 “2 次请求 / 3 条消息 / 共 5 条”</text>
+
+  <!-- 消息 #1 -->
+  <rect x="20" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="32" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">消息 #1</text>
+  <text x="32" y="86" font-family="sans-serif" font-size="11" fill="#64748b">你 → 模型</text>
+  <text x="32" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">用户提问：</text>
+  <text x="32" y="126" font-family="sans-serif" font-size="11" fill="#334155">"明天日历有啥？"</text>
+
+  <!-- 消息 #2 -->
+  <rect x="178" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <text x="190" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">消息 #2</text>
+  <text x="190" y="86" font-family="sans-serif" font-size="11" fill="#64748b">模型 → 你</text>
+  <text x="190" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">开口点菜：</text>
+  <text x="190" y="126" font-family="monospace" font-size="10.5" fill="#6d28d9">list_events(27日)</text>
+
+  <!-- 消息 #3 -->
+  <rect x="336" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <text x="348" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">消息 #3</text>
+  <text x="348" y="86" font-family="sans-serif" font-size="11" fill="#64748b">你 → 模型</text>
+  <text x="348" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">工具结果：</text>
+  <text x="348" y="126" font-family="sans-serif" font-size="11" fill="#047857">[查到 4 个日程]</text>
+
+  <!-- 消息 #4 -->
+  <rect x="494" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <text x="506" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">消息 #4</text>
+  <text x="506" y="86" font-family="sans-serif" font-size="11" fill="#64748b">模型 → 你</text>
+  <text x="506" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">最终交卷：</text>
+  <text x="506" y="126" font-family="monospace" font-size="10.5" fill="#6d28d9">final_result(...)</text>
+
+  <!-- 消息 #5 -->
+  <rect x="652" y="46" width="148" height="96" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+  <text x="664" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#334155">消息 #5</text>
+  <text x="664" y="86" font-family="sans-serif" font-size="11" fill="#64748b">框架内部记账</text>
+  <text x="664" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">盖章收工：</text>
+  <text x="664" y="126" font-family="sans-serif" font-size="11" fill="#475569">final_result 已处理</text>
+
+  <!-- 范围条 1：第 1 次请求 -->
+  <rect x="20" y="160" width="146" height="28" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="30" y="178" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">第 1 次请求：带 1 条</text>
+
+  <!-- 范围条 2：第 2 次请求 -->
+  <rect x="20" y="198" width="462" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="32" y="216" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">第 2 次请求（模型会失忆，必须全量重传）：打包带走 #1 + #2 + #3（共 3 条）</text>
+
+  <!-- 范围条 3：结束总计 -->
+  <rect x="20" y="236" width="780" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="32" y="255" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">整次运行结束：一共发出 2 次模型请求，result.all_messages() 历史记录里共有 5 条消息</text>
+</svg>
+```
 
 把 `result.all_messages()` 里的 5 条消息摊在桌上一数就清清楚楚：
 
@@ -163,16 +282,19 @@ END:VEVENT
 
 ### 4. 模型传错参数时怎么办？（安检拦截 vs `ModelRetry` 业务退回）
 
-```text
-【情况 A：类型格式错】模型传 start="tomorrow" (不是 YYYY-MM-DD)
-  └─► 门卫(Pydantic 校验器)在函数门口直接拦下！你的 list_events() 一行都不会执行！
-      框架自动打包 ToolReturnPart(outcome="retried", 内容="Input should be a valid date")
-      沿“回头的箭头”发回给模型，多花 1 次请求让模型改传真正的日期。
-
-【情况 B：格式对但业务不合理】模型传 start=12-03, end=12-02 或跨度 > 31 天（2a 作业）
-  └─► 门卫放行 → 进入你的 list_events() 函数体 → 你手动 raise ModelRetry("说明哪里错了")
-      框架捕获后，同样打包成 ToolReturnPart(outcome="retried") 发回给模型自我纠正。
-      (默认最多重试 1 次；连续错 2 次运行失败，由 1b 的 try/except 温和回复用户。)
+```mermaid
+flowchart TD
+    CALL["模型发出工具调用 list_events(...)"] --> GATE{"门卫安检：Pydantic 类型校验"}
+    GATE -->|"格式错，如 start=tomorrow"| REJ1["直接拦下！list_events() 一行都不跑"]
+    REJ1 --> BACK["打包 ToolReturnPart (outcome=retried)<br/>沿同一条回头的箭头发回模型"]
+    GATE -->|"格式合法 (确实是 2 个 date)"| RUN["放行进入 list_events() 函数体"]
+    RUN --> BIZ{"业务规则检查 (2a 作业)<br/>end 早于 start 或超过 31 天？"}
+    BIZ -->|"不合理"| REJ2["手动抛出 raise ModelRetry(纠错提示)"]
+    REJ2 --> BACK
+    BIZ -->|"合法区间"| OK["下载 .ics → 展开周会 → 返回日程列表"]
+    BACK --> LIM{"是否超过重试上限？<br/>(默认只允许重试 1 次)"}
+    LIM -->|"第 1 次错"| AGAIN["模型读懂报错，多花 1 次请求改正重调"]
+    LIM -->|"连续错 2 次"| FAIL["抛出异常终止运行<br/>由 1b 的 try/except 温和回复用户"]
 ```
 
 ---
@@ -250,6 +372,48 @@ async def list_events(start: date, end: date) -> list[Event]:
 4. **排序键 `key=lambda event: (isinstance(event.start, datetime), event.start)` 的巧思**：
    - Python 不允许直接拿 `date` 和 `datetime` 比大小（会报 `TypeError`）。
    - 用二元组 `(是不是带时刻, start)` 后：全天事件第一位是 `False (0)`，定时事件第一位是 `True (1)`——比较时先比第一位，既彻底避免类型冲突，又天然把**全天事件排在最前面，定时事件按时间顺排**。
+
+```svg
+<svg viewBox="0 0 820 268" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="820" height="268" rx="12" fill="#f8fafc"/>
+
+  <!-- 左卡：为什么 end 要加 1 天 -->
+  <rect x="20" y="16" width="378" height="236" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="36" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">细节 A：为什么 until 要 end + 1 天？</text>
+  <text x="36" y="64" font-family="sans-serif" font-size="11.5" fill="#475569">例：查 11 月 27 日一整天（start=27, end=27）</text>
+
+  <!-- 错误示范 -->
+  <rect x="34" y="78" width="350" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="46" y="98" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">✗ 不加 1 天：窗口宽度为 0（查不到任何事！）</text>
+  <circle cx="80" cy="120" r="5" fill="#dc2626"/>
+  <text x="94" y="124" font-family="sans-serif" font-size="11" fill="#7f1d1d">since = until = 11-27 00:00:00（同一点）</text>
+
+  <!-- 正确示范 -->
+  <rect x="34" y="148" width="350" height="88" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+  <text x="46" y="168" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">✓ end + timedelta(days=1)：严丝合缝包住 24h</text>
+  <path d="M56 196 L354 196" stroke="#10b981" stroke-width="5" fill="none"/>
+  <circle cx="56" cy="196" r="5.5" fill="#10b981"/>
+  <circle cx="354" cy="196" r="5.5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+  <text x="46" y="218" font-family="sans-serif" font-size="10.5" fill="#047857">11-27 00:00 (since)</text>
+  <text x="256" y="218" font-family="sans-serif" font-size="10.5" fill="#047857">11-28 00:00 (until)</text>
+
+  <!-- 右卡：二元组排序巧思 -->
+  <rect x="422" y="16" width="378" height="236" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+  <text x="438" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#6d28d9">细节 B：二元组排序为何能防崩溃？</text>
+  <text x="438" y="64" font-family="sans-serif" font-size="11.5" fill="#dc2626">直接比 date &lt; datetime 会报 TypeError！</text>
+
+  <rect x="436" y="80" width="350" height="36" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="448" y="102" font-family="monospace" font-size="11.5" font-weight="bold" fill="#b45309">1. (False, 12-02)       → 全天：妈妈生日</text>
+
+  <rect x="436" y="126" width="350" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="448" y="148" font-family="monospace" font-size="11.5" fill="#1d4ed8">2. (True,  12-02 09:30) → 定时：团队周会</text>
+
+  <rect x="436" y="172" width="350" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="448" y="194" font-family="monospace" font-size="11.5" fill="#1d4ed8">3. (True,  12-02 15:00) → 定时：看牙医</text>
+
+  <text x="438" y="232" font-family="sans-serif" font-size="11.5" fill="#475569">先比第 1 位 (False=0 &lt; True=1)，全天稳排最前！</text>
+</svg>
+```
 
 ---
 
