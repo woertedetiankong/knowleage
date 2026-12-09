@@ -10,4 +10,5 @@
 - [[ep01b-telegram-polling]] — Pydantic AI 常驻助理第 1b 集通俗学习笔记：Telegram 长轮询（30s/40s 双闹钟）、队列与 `offset` 签收三本账、38 行异步代码逐行符号拆解与三大验证实验（`topics/pydantic-ai/ep01b-telegram-polling.md`）
 - [[ep02a-calendar-tool]] — Pydantic AI 常驻助理第 2a 集通俗学习笔记：工具调用 2 次请求 / 5 条消息全链路、模型可见接口（docstring + JSON Schema）、`icalendar` 与 `recurring_ical_events` 重复日程展开、37 行代码逐行大白话与参数校验 / `ModelRetry` 退回机制（`topics/pydantic-ai/ep02a-calendar-tool.md`）
 - [[ep02b-email-and-deps]] — Pydantic AI 常驻助理第 2b 集通俗学习笔记：`Deps` 公文包与 `RunContext` 依赖注入、`@agent.tool` vs `@agent.tool_plain`、Gmail IMAP 只读双锁（`EXAMINE` + `BODY.PEEK`）、同步工作线程并发 3 工具（`dentist`/`dental` 双搜）与 4 段 Python 新语法逐行拆解（`topics/pydantic-ai/ep02b-email-and-deps.md`）
+- [[ep02c-web-search]] — Pydantic AI 常驻助理第 2c 集通俗学习笔记：函数工具 vs 原生工具、`capabilities=[WebSearch()]` 六站源码流转、端到端输入输出流水线、Reply 无来源链接与 `usage` 漏计搜索词（Bug #15148）、`FunctionModel` 离线测试替身及 2b→2c 代码语法逐行拆解（`topics/pydantic-ai/ep02c-web-search.md`）
 
