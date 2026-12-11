@@ -2,7 +2,7 @@
 name: ep03a-message-history
 description: Pydantic AI 常驻助理第 3a 集通俗学习笔记：用“金鱼记忆小本本”与 6 站全链路讲透多轮对话（message_history / all_messages / new_messages）、5 行核心改动、为什么 searches() 必须用 new_messages() 不翻旧账、相邻 ModelRequest 合并导致 10+5=14 条的真相，以及跨天对话时间失忆坑与 /new 作业。
 tags: [pydantic-ai, message-history, multi-turn, conversation, token-cost, timestamp, study-notes]
-updated: 2026-12-10
+updated: 2026-12-11
 source: Antigravity
 ---
 
@@ -81,33 +81,134 @@ sequenceDiagram
 
 ---
 
-## 三、`bot_ep03a.py` 的 5 行核心改动 + 三件套分工
+## 三、`bot_ep03a.py` 的 5 行核心改动（修改前后完整对比）+ 三件套分工
 
-相比 2c，整个 3a 机器人代码**只新增/改动了 5 处**（[视频 02:52](https://buildautonomy.dev/zh/courses/pydantic-ai/ep03a?t=172)）：
+相比 2c 作业完成版，整个 3a 机器人代码**只动了 5 处**（[视频 02:52](https://buildautonomy.dev/zh/courses/pydantic-ai/ep03a?t=172)）。
+
+### 1. 一眼看清只改了哪 5 行（`diff` 红删绿增视图）
+
+```diff
+- async def poll_once(telegram: httpx.AsyncClient, offset: int, deps: Deps) -> int:
++ async def poll_once(telegram: httpx.AsyncClient, offset: int, deps: Deps, histories: dict[int, list[ModelMessage]]) -> int:
+      for raw in await call(telegram, 'getUpdates', offset=offset, timeout=30):
+          update = Update.model_validate(raw)
+          offset = update.update_id + 1
+          message = update.message
+          if not (message and message.text):
+              continue
+          if OWNER_ID is not None and message.chat.id != OWNER_ID:
+              continue
+          try:
+-             result = await agent.run(message.text, deps=deps)
++             result = await agent.run(message.text, deps=deps, message_history=histories.get(message.chat.id))
++             histories[message.chat.id] = result.all_messages()
+              text = result.output.text
+              if found := searches(result.new_messages()):
+                  text += '\n\nSearched: ' + '; '.join(found)
+          except Exception as error:
+              print(f'run failed: {type(error).__name__}')
+              text = 'Sorry, that one failed. Please send it again.'
+          await call(telegram, 'sendMessage', chat_id=message.chat.id, text=text)
+      return offset
+
+
+  async def main() -> None:
+      ...
+      async with httpx.AsyncClient(base_url=url, timeout=40) as telegram, httpx.AsyncClient(timeout=20) as http:
+          deps = Deps(http=http, calendar_url=calendar_url, mailbox=mailbox, tz=tz, web_search=web_search == 'on')
++         histories: dict[int, list[ModelMessage]] = {}
+          offset = 0
+          while True:
+-             offset = await poll_once(telegram, offset, deps)
++             offset = await poll_once(telegram, offset, deps, histories)
+```
+
+### 2. 修改前 vs 修改后 完整代码对照
+
+**修改前（2c 作业完成后：每次 `agent.run` 都是失忆新对话）**：
 
 ```python
-# ① main() 里建 1 个按 chat_id 分格的空储物柜（目前只在内存里，重启会忘；3b 改存 SQLite）
-histories: dict[int, list[ModelMessage]] = {}
-
-# ② main() 和 poll_once() 签名里把 histories 一路传进去
-async def poll_once(telegram, offset, deps, histories: dict[int, list[ModelMessage]]) -> int:
-    ...
+async def poll_once(telegram: httpx.AsyncClient, offset: int, deps: Deps) -> int:
+    for raw in await call(telegram, 'getUpdates', offset=offset, timeout=30):
+        update = Update.model_validate(raw)
+        offset = update.update_id + 1
+        message = update.message
+        if not (message and message.text):
+            continue
+        if OWNER_ID is not None and message.chat.id != OWNER_ID:
+            continue
         try:
-            # ③ 进门：用 .get() 取该聊天的旧列表（首次聊天没记录时返回 None，绝不报 KeyError！）
+            result = await agent.run(message.text, deps=deps)
+            text = result.output.text
+            if found := searches(result.new_messages()):
+                text += '\n\nSearched: ' + '; '.join(found)
+        except Exception as error:
+            print(f'run failed: {type(error).__name__}')
+            text = 'Sorry, that one failed. Please send it again.'
+        await call(telegram, 'sendMessage', chat_id=message.chat.id, text=text)
+    return offset
+
+
+async def main() -> None:
+    ...
+    async with httpx.AsyncClient(base_url=url, timeout=40) as telegram, httpx.AsyncClient(timeout=20) as http:
+        deps = Deps(http=http, calendar_url=calendar_url, mailbox=mailbox, tz=tz, web_search=web_search == 'on')
+        offset = 0
+        while True:
+            offset = await poll_once(telegram, offset, deps)
+```
+
+**修改后（3a 版：加上 `histories` 记事本，实现“接着聊”）**：
+
+```python
+# 改动 ②：poll_once 多收一个参数 histories
+async def poll_once(
+    telegram: httpx.AsyncClient,
+    offset: int,
+    deps: Deps,
+    histories: dict[int, list[ModelMessage]],
+) -> int:
+    for raw in await call(telegram, 'getUpdates', offset=offset, timeout=30):
+        update = Update.model_validate(raw)
+        offset = update.update_id + 1
+        message = update.message
+        if not (message and message.text):
+            continue
+        if OWNER_ID is not None and message.chat.id != OWNER_ID:
+            continue
+        try:
+            # 改动 ③：进门用 .get() 取该聊天的旧列表（首次聊天没记录时返回 None，绝不报 KeyError！）
             result = await agent.run(
                 message.text,
                 deps=deps,
                 message_history=histories.get(message.chat.id),
             )
-            # ④ 出门：只有成功才把“旧+新”整本写回（报错跳进 except 时不会污染老历史！）
+            # 改动 ④：出门只有成功才把“旧+新”整本写回（报错跳进 except 时不会污染老历史！）
             histories[message.chat.id] = result.all_messages()
             text = result.output.text
-            # ⑤ 汇报本次搜了啥：必须用 new_messages()，绝不翻旧账！
+            # （2c 作业原本就用 new_messages()，刚好天然避免翻旧账）
             if found := searches(result.new_messages()):
                 text += '\n\nSearched: ' + '; '.join(found)
         except Exception as error:
-            ...
+            print(f'run failed: {type(error).__name__}')
+            text = 'Sorry, that one failed. Please send it again.'
+        await call(telegram, 'sendMessage', chat_id=message.chat.id, text=text)
+    return offset
+
+
+async def main() -> None:
+    ...
+    async with httpx.AsyncClient(base_url=url, timeout=40) as telegram, httpx.AsyncClient(timeout=20) as http:
+        deps = Deps(http=http, calendar_url=calendar_url, mailbox=mailbox, tz=tz, web_search=web_search == 'on')
+        # 改动 ①：开机时在 while True 外面新建空字典（放外面才不会每次循环被清空；目前仅存内存，3b 改存 SQLite）
+        histories: dict[int, list[ModelMessage]] = {}
+        offset = 0
+        while True:
+            # 改动 ⑤：每次轮询都把 histories 传给 poll_once
+            offset = await poll_once(telegram, offset, deps, histories)
 ```
+
+> **4 步接力路线**：`main()` 在 `while True:` 外建空字典 `histories = {}` → 每轮传给 `poll_once(..., histories)` → 调 `agent.run` 前用 `.get(chat_id)` 取出旧历史 → 成功后用 `result.all_messages()` 写回变长的新历史。
 
 ### 本次学习重点答疑：`all_messages()` vs `new_messages()` —— 为什么查搜索词必须用 `new_messages()`？
 
