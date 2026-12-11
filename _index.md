@@ -13,3 +13,6 @@
 - [[ep02c-web-search]] — Pydantic AI 常驻助理第 2c 集通俗学习笔记：函数工具 vs 原生工具、`capabilities=[WebSearch()]` 六站源码流转、端到端输入输出流水线、Reply 无来源链接与 `usage` 漏计搜索词（Bug #15148）、`FunctionModel` 离线测试替身及 2b→2c 代码语法逐行拆解（`topics/pydantic-ai/ep02c-web-search.md`）
 - [[ep03a-message-history]] — Pydantic AI 常驻助理第 3a 集通俗学习笔记：`message_history` / `all_messages()` / `new_messages()` 三件套与 6 站全链路、5 行核心改动、`searches()` 用 `new_messages()` 不翻旧账、相邻 `ModelRequest` 合并致 10+5=14 条真相及跨天时间失忆坑与 `/new` 作业（`topics/pydantic-ai/ep03a-message-history.md`）
 
+## AI 评测工程（Evals）
+- [[ai-agent-evals-guide]] — AI Agent 评测工程全景指南：对比《Evals for AI Engineers》与 Anthropic 2026 评测博客、厘清 AI 评测与传统测试及框架选型，并记录 `always-on-assistant` 上 `ai-eval-engineering` Skill 隔离 A/B 实验（0/10 vs 5/10 vs 10/10）与融合版 22 题瑞士奶酪评测落地（`topics/ai-evals/ai-agent-evals-guide.md`）
+
