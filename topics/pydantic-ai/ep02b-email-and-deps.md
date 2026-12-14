@@ -23,32 +23,36 @@ source: Antigravity
 **2b 的正规解法**：在机器人 `main()` 启动时，把所有跟大模型无关的外部资源（`http` 客户端、日历私密链接、邮箱对象）**一次性检查并装进一个“专属公文包” `Deps`**，每次调用 `agent.run(msg, deps=deps)` 时交由框架保管并递给需要的工具！
 
 ```svg
-<svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="265" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 278" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：2a 做法 -->
+  <rect x="0" y="0" width="352" height="252" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">2a 写法：工具内部自己翻 os.environ</text>
 
-  <!-- 左卡：2a 偷懒做法 -->
-  <rect x="20" y="16" width="378" height="232" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="36" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309">2a 写法：工具内部自己翻 os.environ</text>
-  <rect x="34" y="56" width="350" height="82" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="46" y="78" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">✗ 隐患 1：Fail Late（白烧钱才发现缺配置）</text>
-  <text x="46" y="98" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">没设日历链接照样能开机 → 收到消息花钱等 6.5s</text>
-  <text x="46" y="118" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">问完 Gemini → 跑进工具才啪叽报 KeyError！</text>
-  <rect x="34" y="148" width="350" height="84" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
-  <text x="46" y="170" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b45309">✗ 隐患 2：测试被迫“伸手进肚子里换零件”</text>
-  <text x="46" y="190" font-family="sans-serif" font-size="11.5" fill="#78350f">测试必须偷偷替换 bot.fetch_calendar 函数，</text>
-  <text x="46" y="210" font-family="sans-serif" font-size="11.5" fill="#78350f">只要 bot.py 内部重构改名，测试就会碎一地。</text>
+  <rect x="14" y="42" width="324" height="92" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="65" font-size="12.5" font-weight="600" fill="#b42318">隐患 1：Fail Late（白烧钱才发现缺配置）</text>
+  <text x="28" y="88" font-size="11" fill="#56625b">没设日历链接照样能开机，收到消息先花钱等 6.5s</text>
+  <text x="28" y="108" font-size="11" fill="#56625b">问完 Gemini，跑进工具时才报 KeyError。</text>
 
-  <!-- 右卡：2b 正规 Deps 做法 -->
-  <rect x="422" y="16" width="378" height="232" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="438" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#047857">2b 写法：main() 统一装进 Deps 公文包</text>
-  <rect x="436" y="56" width="350" height="82" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
-  <text x="448" y="78" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">✓ 优势 1：Fail Fast（开机 &lt;1ms 立刻报错）</text>
-  <text x="448" y="98" font-family="sans-serif" font-size="11.5" fill="#065f46">少填 IMAP_PASSWORD 等配置时启动瞬间停下，</text>
-  <text x="448" y="118" font-family="sans-serif" font-size="11.5" fill="#065f46">不连 Telegram、不连邮箱、不花一分模型钱！</text>
-  <rect x="436" y="148" width="350" height="84" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="448" y="170" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">✓ 优势 2：测试从正门换一个假 Deps 即可</text>
-  <text x="448" y="190" font-family="sans-serif" font-size="11.5" fill="#1e3a8a">传进装了假 HTTP + 假 IMAP 的 Deps，0 密码、</text>
-  <text x="448" y="210" font-family="sans-serif" font-size="11.5" fill="#1e3a8a">不联网测通同一份真代码，绝不碰内部实现。</text>
+  <rect x="14" y="146" width="324" height="92" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="169" font-size="12.5" font-weight="600" fill="#8a4b12">隐患 2：测试被迫伸手进内部换零件</text>
+  <text x="28" y="192" font-size="11" fill="#56625b">测试必须偷偷替换 bot.fetch_calendar 函数，</text>
+  <text x="28" y="212" font-size="11" fill="#56625b">只要 bot.py 内部重构改名，测试就会碎一地。</text>
+
+  <!-- 右面板（焦点）：2b Deps 做法 -->
+  <rect x="368.6" y="0.6" width="350.8" height="250.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#1d6b52">2b 写法：main() 统一装进 Deps 公文包</text>
+
+  <rect x="382" y="42" width="324" height="92" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="65" font-size="12.5" font-weight="600" fill="#17211c">优势 1：Fail Fast（开机 &lt; 1ms 立刻报错）</text>
+  <text x="396" y="88" font-size="11" fill="#56625b">少填 IMAP_PASSWORD 启动瞬间立刻停下，</text>
+  <text x="396" y="108" font-size="11" fill="#56625b">不连 Telegram、不连邮箱、不花一分模型钱。</text>
+
+  <rect x="382" y="146" width="324" height="92" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="169" font-size="12.5" font-weight="600" fill="#17211c">优势 2：测试从正门换入一个假 Deps</text>
+  <text x="396" y="192" font-size="11" fill="#56625b">传入装了假 HTTP + 假 IMAP 的 Deps，0 密码</text>
+  <text x="396" y="212" font-size="11" fill="#56625b">离线跑通同一份真代码，绝不碰内部实现。</text>
+
+  <text x="0" y="272" font-size="11" fill="#56625b">依赖注入的价值：启动期一次性校验配置（快速失败），并让测试与生产走同一入口。</text>
 </svg>
 ```
 
@@ -63,42 +67,51 @@ source: Antigravity
 课程实测检查了发给 Gemini 的全部 **7,029 个字符**：里面 **0 个应用专用密码、0 个日历私密地址、0 个邮箱账号**（[视频 08:12](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02b?t=492)）。
 
 ```svg
-<svg viewBox="0 0 820 326" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="326" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 338" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
   <!-- 顶部启动入口 -->
-  <rect x="20" y="14" width="780" height="50" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="36" y="36" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">开机建 1 次：deps = Deps(http, calendar_url, mailbox)  →  每条消息调用：agent.run(message.text, deps=deps)</text>
-  <text x="36" y="55" font-family="sans-serif" font-size="11.5" fill="#475569">运行一开始立刻分流成上下两条严格隔离的通道：</text>
+  <rect x="0" y="0" width="720" height="52" rx="10" fill="#f3f6f4" />
+  <text x="14" y="23" font-size="12" font-weight="600" fill="#17211c">开机建 1 次 Deps(http, calendar_url, mailbox)</text>
+  <text x="706" y="23" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">agent.run(text, deps=deps)</text>
+  <text x="14" y="42" font-size="11" fill="#56625b">运行启动后立刻分流成上下两条严格隔离的通道，密钥绝不跨网：</text>
 
   <!-- 上路：发给大模型 -->
-  <rect x="20" y="80" width="510" height="94" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="36" y="104" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">【上路：跨网发给 Gemini 大模型】</text>
-  <text x="36" y="126" font-family="sans-serif" font-size="11.5" fill="#334155">1. 工具菜单里的第 1 参数 ctx 被自动撕掉！Gemini 只看到 text 和 since</text>
-  <text x="36" y="146" font-family="sans-serif" font-size="11.5" fill="#334155">2. Gemini 点菜返回：search_email(text="", since="2026-11-22")</text>
-  <text x="36" y="165" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">✓ 实测全部 7,029 字符里：无密码、无日历链接、无邮箱账号</text>
+  <rect x="0" y="68" width="448" height="110" rx="10" fill="#f3f6f4" />
+  <text x="14" y="92" font-size="12" font-weight="600" fill="#56625b">上路：跨网发给 Gemini 大模型</text>
+  <rect x="14" y="104" width="420" height="62" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="124" font-size="11" fill="#17211c">1. 工具菜单自动撕掉第 1 参数 ctx，模型只见 text 与 since</text>
+  <text x="28" y="141" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">2. 模型点菜：search_email(text="", since="2026-11-22")</text>
+  <text x="28" y="158" font-size="11" font-weight="600" fill="#1d6b52">实测 7,029 字符：0 密码 · 0 日历链接 · 0 邮箱账号</text>
 
-  <!-- 下路：留在本机内存 -->
-  <rect x="20" y="190" width="510" height="118" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="36" y="214" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#047857">【下路：永远留在本机 Python 进程内存里】</text>
-  <text x="36" y="236" font-family="sans-serif" font-size="11.5" fill="#334155">1. agent.run 将 deps 存为本次运行状态 user_deps（整次运行共享同一对象）</text>
-  <text x="36" y="256" font-family="sans-serif" font-size="11.5" fill="#334155">2. 执行工具前，build_run_context() 将 user_deps 装入 ctx.deps</text>
-  <text x="36" y="276" font-family="sans-serif" font-size="11.5" fill="#334155">3. 框架自动把 ctx 放在 args[0]（第 1 个参数位）传给你的工具函数</text>
-  <text x="36" y="296" font-family="sans-serif" font-size="11" fill="#047857">安全边界：钥匙永远不出你的电脑，发回模型的只有查到的邮件摘要</text>
+  <!-- 下路（焦点）：留在本机内存 -->
+  <rect x="0.6" y="194.6" width="446.8" height="116.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="14" y="218" font-size="12" font-weight="600" fill="#1d6b52">下路：永远留在本机 Python 进程内存</text>
+  <rect x="14" y="230" width="420" height="70" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="250" font-size="11" fill="#17211c">1. agent.run 将 deps 存为本次运行状态 user_deps</text>
+  <text x="28" y="269" font-size="11" fill="#17211c">2. 执行前 build_run_context() 将 user_deps 装入 ctx.deps</text>
+  <text x="28" y="288" font-size="11" fill="#17211c">3. 框架自动把 ctx 放在第 1 参数位（args[0]）递给工具</text>
 
-  <!-- 汇合箭头 -->
-  <path d="M530 127 L564 127 L564 185 L580 185" stroke="#3b82f6" stroke-width="2" fill="none"/>
-  <path d="M530 248 L564 248 L564 205 L580 205" stroke="#10b981" stroke-width="2" fill="none"/>
+  <!-- 共干汇合 -->
+  <path d="M 448 123 H 472 V 253 H 448" fill="none" stroke="#56625b" stroke-width="1.2" />
+  <path d="M 472 190 H 492" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
   <!-- 右侧汇合框：执行工具 -->
-  <rect x="580" y="114" width="220" height="162" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="594" y="140" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#6d28d9">在工具门口拼齐 3 个参数！</text>
-  <rect x="592" y="152" width="196" height="58" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
-  <text x="600" y="172" font-family="monospace" font-size="11" fill="#4c1d95">search_email(</text>
-  <text x="600" y="188" font-family="monospace" font-size="11" font-weight="bold" fill="#047857">  ctx,        # 下路给</text>
-  <text x="600" y="203" font-family="monospace" font-size="11" font-weight="bold" fill="#1d4ed8">  text, since # 上路给</text>
-  <text x="594" y="232" font-family="sans-serif" font-size="11.5" fill="#334155">函数内部直接调：</text>
-  <text x="594" y="252" font-family="monospace" font-size="10.5" fill="#6d28d9">ctx.deps.mailbox.search()</text>
+  <rect x="500" y="102" width="220" height="176" rx="10" fill="#f3f6f4" />
+  <text x="514" y="126" font-size="12" font-weight="600" fill="#56625b">工具门口拼齐 3 个参数</text>
+  <rect x="514" y="138" width="192" height="82" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="526" y="158" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">search_email(</text>
+  <text x="526" y="175" font-size="10.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">  ctx,        # 下路给</text>
+  <text x="526" y="192" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">  text, since # 上路给</text>
+  <text x="526" y="209" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">)</text>
+  <text x="514" y="242" font-size="11" fill="#56625b">函数内部直接调：</text>
+  <text x="514" y="261" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">ctx.deps.mailbox.search()</text>
+
+  <text x="0" y="332" font-size="11" fill="#56625b">安全边界：密钥与连接句柄永远不出本机进程，发回模型的只有查到的邮件摘要。</text>
 </svg>
 ```
 
@@ -110,38 +123,42 @@ source: Antigravity
 - 底层源码里，两个装饰器**只差 1 个布尔开关**：`@agent.tool_plain` 是 `takes_ctx=False`，`@agent.tool` 是 `takes_ctx=True`。
 
 ```svg
-<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="290" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 292" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：@agent.tool_plain -->
+  <rect x="0" y="0" width="352" height="266" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">@agent.tool_plain</text>
+  <text x="338" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">takes_ctx = False</text>
 
-  <!-- 左卡：@agent.tool_plain -->
-  <rect x="20" y="16" width="378" height="258" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-  <text x="36" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#334155">@agent.tool_plain（takes_ctx = False）</text>
-  <text x="36" y="62" font-family="sans-serif" font-size="11.5" fill="#64748b">适用：纯计算、不需要密码/客户端等外部依赖</text>
+  <rect x="14" y="42" width="324" height="70" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="63" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">@agent.tool_plain</text>
+  <text x="28" y="81" font-size="10.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">def add(a: int, b: int) -&gt; int:</text>
+  <text x="28" y="99" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">    return a + b</text>
 
-  <rect x="34" y="76" width="350" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="46" y="96" font-family="monospace" font-size="11.5" fill="#334155">@agent.tool_plain</text>
-  <text x="46" y="114" font-family="monospace" font-size="11.5" font-weight="bold" fill="#1d4ed8">def add(a: int, b: int) -&gt; int:</text>
-  <text x="46" y="134" font-family="monospace" font-size="11.5" fill="#475569">    return a + b</text>
+  <rect x="14" y="124" width="324" height="128" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="146" font-size="11" fill="#56625b">适用：纯计算，不需要密码或客户端依赖</text>
+  <text x="28" y="169" font-size="11.5" fill="#17211c">第 1 参数：直接写给模型填的 (a, b)</text>
+  <text x="28" y="191" font-size="11.5" fill="#17211c">模型菜单：暴露全部参数 (a, b)</text>
+  <text x="28" y="213" font-size="11.5" fill="#17211c">框架执行：add(a=2, b=3)</text>
+  <text x="28" y="236" font-size="11.5" font-weight="600" fill="#8a4b12">限制：无法访问 ctx.deps（根本没传 ctx）</text>
 
-  <text x="36" y="172" font-family="sans-serif" font-size="12" fill="#1e293b">• 第 1 个参数：直接写给模型填的参数 (a, b)</text>
-  <text x="36" y="196" font-family="sans-serif" font-size="12" fill="#1e293b">• 模型看到的菜单：全部参数 (a, b)</text>
-  <text x="36" y="220" font-family="sans-serif" font-size="12" fill="#1e293b">• 框架执行方式：add(a=2, b=3)</text>
-  <text x="36" y="246" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">• 无法访问 ctx.deps（根本没传 ctx）</text>
+  <!-- 右面板（焦点）：@agent.tool -->
+  <rect x="368.6" y="0.6" width="350.8" height="264.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#1d6b52">@agent.tool</text>
+  <text x="706" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">takes_ctx = True</text>
 
-  <!-- 右卡：@agent.tool -->
-  <rect x="422" y="16" width="378" height="258" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="438" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">@agent.tool（takes_ctx = True）</text>
-  <text x="438" y="62" font-family="sans-serif" font-size="11.5" fill="#475569">适用：需要用 ctx.deps 里的密码、http、邮箱等</text>
+  <rect x="382" y="42" width="324" height="70" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="63" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">@agent.tool</text>
+  <text x="396" y="81" font-size="10" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">def search_email(ctx: RunContext[Deps],</text>
+  <text x="396" y="99" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">                 text: str, since: date):</text>
 
-  <rect x="436" y="76" width="350" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="448" y="96" font-family="monospace" font-size="11.5" fill="#1d4ed8">@agent.tool</text>
-  <text x="448" y="114" font-family="monospace" font-size="11" font-weight="bold" fill="#047857">def search_email(ctx: RunContext[Deps],</text>
-  <text x="448" y="132" font-family="monospace" font-size="11" font-weight="bold" fill="#1d4ed8">                 text: str, since: date):</text>
+  <rect x="382" y="124" width="324" height="128" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="146" font-size="11" fill="#56625b">适用：需要用 ctx.deps 里的密码、http、邮箱</text>
+  <text x="396" y="169" font-size="11.5" fill="#17211c">第 1 参数：必须是 ctx: RunContext[Deps]</text>
+  <text x="396" y="191" font-size="11.5" fill="#17211c">模型菜单：自动跳过 ctx，只看 (text, since)</text>
+  <text x="396" y="213" font-size="11.5" fill="#17211c">框架执行：search_email(ctx, text=..., ...)</text>
+  <text x="396" y="236" font-size="11.5" font-weight="600" fill="#1d6b52">能力：通过 ctx.deps.mailbox 安全拿到邮箱</text>
 
-  <text x="438" y="172" font-family="sans-serif" font-size="12" fill="#1e293b">• 第 1 个参数：必须是 ctx: RunContext[Deps]</text>
-  <text x="438" y="196" font-family="sans-serif" font-size="12" fill="#1e293b">• 模型看到的菜单：自动跳过 ctx，只看 (text, since)</text>
-  <text x="438" y="220" font-family="sans-serif" font-size="12" fill="#1e293b">• 框架执行方式：search_email(ctx, text=..., since=...)</text>
-  <text x="438" y="246" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">• 函数里用 ctx.deps.mailbox 安全拿到邮箱！</text>
+  <text x="0" y="286" font-size="11" fill="#56625b">源码底层只差 takes_ctx 布尔开关；若 @agent.tool 忘了把第 1 参数标成 RunContext 启动即报错。</text>
 </svg>
 ```
 

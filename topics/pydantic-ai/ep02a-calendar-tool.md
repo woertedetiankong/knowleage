@@ -99,53 +99,57 @@ flowchart TD
 ### 1. 模型到底能看到我函数的哪些部分？
 
 ```svg
-<svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="330" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
-  <!-- 左卡：你写的 Python 代码 -->
-  <rect x="20" y="16" width="360" height="298" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="36" y="40" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">你写在 bot.py 里的 Python 代码</text>
+  <!-- 左面板：你写的 Python 代码 -->
+  <rect x="0" y="0" width="328" height="304" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">你写在 bot.py 里的 Python 代码</text>
 
-  <!-- 绿色可见区 -->
-  <rect x="32" y="52" width="336" height="148" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.6"/>
-  <text x="44" y="72" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">✓ 模型可见（会被扫描翻译成菜单）</text>
-  <text x="44" y="94" font-family="monospace" font-size="11.5" fill="#1e293b">@agent.tool_plain</text>
-  <text x="44" y="112" font-family="monospace" font-size="11.5" fill="#1e293b">async def list_events(start: date, end: date):</text>
-  <text x="44" y="132" font-family="monospace" font-size="11" fill="#0f766e">    """List the events on the owner's calendar</text>
-  <text x="44" y="148" font-family="monospace" font-size="11" fill="#0f766e">    from start to end, both days included.</text>
-  <text x="44" y="166" font-family="monospace" font-size="11" fill="#0f766e">    Args: start: First day / end: Last day"""</text>
-  <text x="44" y="188" font-family="sans-serif" font-size="11" fill="#047857">函数名 + docstring + 类型标注 = 全部接口</text>
+  <!-- 可见区（焦点） -->
+  <rect x="14" y="42" width="300" height="146" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="28" y="64" font-size="12" font-weight="600" fill="#1d6b52">模型可见（扫描翻译成工具菜单）</text>
+  <text x="28" y="86" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">@agent.tool_plain</text>
+  <text x="28" y="103" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">async def list_events(</text>
+  <text x="28" y="119" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">    start: date, end: date</text>
+  <text x="28" y="135" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">) -&gt; list[Event]:</text>
+  <text x="28" y="152" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">    """List events start..end."""</text>
+  <text x="28" y="175" font-size="11" fill="#56625b">函数名 + docstring + 类型 = 全部接口</text>
 
-  <!-- 红色不可见区 -->
-  <rect x="32" y="210" width="336" height="92" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="44" y="230" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">✗ 模型完全看不到（只在你本地电脑执行）</text>
-  <text x="44" y="250" font-family="monospace" font-size="11" fill="#64748b">    calendar = Calendar.from_ical(await ...)</text>
-  <text x="44" y="268" font-family="monospace" font-size="11" fill="#64748b">    events = recurring_ical_events.of(...)</text>
-  <text x="44" y="286" font-family="monospace" font-size="11" fill="#64748b">    return sorted(events, key=...)</text>
+  <!-- 不可见区 -->
+  <rect x="14" y="200" width="300" height="90" rx="6" fill="#ffffff" stroke="#c9d3cd" stroke-dasharray="4 3" />
+  <text x="28" y="222" font-size="12" font-weight="600" fill="#56625b">模型不可见（只在你本机电脑执行）</text>
+  <text x="28" y="242" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">calendar = Calendar.from_ical(...)</text>
+  <text x="28" y="259" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">events = recurring_ical_events...</text>
+  <text x="28" y="276" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">return sorted(events, key=...)</text>
 
-  <!-- 中间转换箭头 -->
-  <path d="M382 126 L434 126" stroke="#10b981" stroke-width="2.5" fill="none"/>
-  <path d="M426 120 L436 126 L426 132" stroke="#10b981" stroke-width="2.5" fill="none"/>
-  <text x="383" y="114" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#047857">扫描翻译</text>
+  <!-- 中间箭头 -->
+  <path d="M 334 115 H 384" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="360" y="104" text-anchor="middle" font-size="11" fill="#56625b">扫描翻译</text>
 
-  <!-- 右卡：模型真正收到的 JSON 说明书 -->
-  <rect x="440" y="16" width="360" height="298" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="456" y="40" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">模型真正看到的：JSON 说明书</text>
+  <!-- 右面板：JSON 说明书 -->
+  <rect x="392" y="0" width="328" height="304" rx="10" fill="#f3f6f4" />
+  <text x="406" y="26" font-size="12" font-weight="600" fill="#56625b">模型真正看到的：JSON 说明书</text>
 
-  <rect x="452" y="52" width="336" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="464" y="74" font-family="monospace" font-size="11.5" font-weight="bold" fill="#1d4ed8">name: "list_events"</text>
-  <text x="464" y="96" font-family="monospace" font-size="11" fill="#334155">description: "List the events on ..."</text>
-  <text x="464" y="118" font-family="monospace" font-size="11" font-weight="bold" fill="#334155">parameters (JSON Schema):</text>
-  <text x="464" y="138" font-family="monospace" font-size="11" fill="#0f766e">  start: { type: "string", format: "date",</text>
-  <text x="464" y="154" font-family="monospace" font-size="11" fill="#0f766e">           description: "The first day." }</text>
-  <text x="464" y="176" font-family="monospace" font-size="11" fill="#0f766e">  end:   { type: "string", format: "date",</text>
-  <text x="464" y="192" font-family="monospace" font-size="11" fill="#0f766e">           description: "The last day." }</text>
+  <rect x="406" y="42" width="300" height="154" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="420" y="64" font-size="11" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">name: "list_events"</text>
+  <text x="420" y="83" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">description: "List events ..."</text>
+  <text x="420" y="104" font-size="10.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">parameters (JSON Schema):</text>
+  <text x="420" y="124" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">  start: { type: "string",</text>
+  <text x="420" y="140" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">           format: "date" }</text>
+  <text x="420" y="162" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">  end:   { type: "string",</text>
+  <text x="420" y="178" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">           format: "date" }</text>
 
-  <!-- 底部校验器提示 -->
-  <rect x="452" y="226" width="336" height="76" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="464" y="248" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">顺手副产物：自动生成 1 个门卫（校验器）</text>
-  <text x="464" y="270" font-family="sans-serif" font-size="11.5" fill="#334155">模型传回的 JSON 参数先过门卫安检，确认合法并</text>
-  <text x="464" y="288" font-family="sans-serif" font-size="11.5" fill="#334155">转成 Python date 后，才会真正执行你的函数。</text>
+  <rect x="406" y="208" width="300" height="82" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="420" y="230" font-size="12.5" font-weight="600" fill="#17211c">副产物：自动生成入参门卫（校验器）</text>
+  <text x="420" y="252" font-size="11" fill="#56625b">模型传回的 JSON 参数先经门卫安检，</text>
+  <text x="420" y="271" font-size="11" fill="#56625b">合法并转为 Python date 后再执行函数。</text>
+
+  <text x="0" y="324" font-size="11" fill="#56625b">写清函数名、docstring 与类型标注就能决定模型怎么用工具；实现代码不会发给模型。</text>
 </svg>
 ```
 
@@ -159,56 +163,53 @@ flowchart TD
 ### 2. 为什么 1 次问话 = “2 次请求、第 2 次带 3 条消息、结束共 5 条消息”？
 
 ```svg
-<svg viewBox="0 0 820 285" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="285" rx="12" fill="#f8fafc"/>
-  <text x="24" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">5 条消息时间轴：一眼看清 “2 次请求 / 3 条消息 / 共 5 条”</text>
+<svg viewBox="0 0 720 302" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="720" height="276" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">5 条消息时间轴：一眼看清 2 次请求、重传 3 条、结束共 5 条</text>
+  <text x="706" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">all_messages()</text>
 
-  <!-- 消息 #1 -->
-  <rect x="20" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="32" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">消息 #1</text>
-  <text x="32" y="86" font-family="sans-serif" font-size="11" fill="#64748b">你 → 模型</text>
-  <text x="32" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">用户提问：</text>
-  <text x="32" y="126" font-family="sans-serif" font-size="11" fill="#334155">"明天日历有啥？"</text>
+  <!-- 5 张等宽消息卡片 -->
+  <rect x="14" y="42" width="132" height="98" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="64" font-size="12.5" font-weight="600" fill="#17211c">消息 #1</text>
+  <text x="26" y="82" font-size="11" fill="#56625b">你 → 模型</text>
+  <text x="26" y="106" font-size="11" fill="#17211c">用户提问：</text>
+  <text x="26" y="124" font-size="11" fill="#56625b">明天日历有啥？</text>
 
-  <!-- 消息 #2 -->
-  <rect x="178" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="190" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">消息 #2</text>
-  <text x="190" y="86" font-family="sans-serif" font-size="11" fill="#64748b">模型 → 你</text>
-  <text x="190" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">开口点菜：</text>
-  <text x="190" y="126" font-family="monospace" font-size="10.5" fill="#6d28d9">list_events(27日)</text>
+  <rect x="154" y="42" width="132" height="98" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="166" y="64" font-size="12.5" font-weight="600" fill="#17211c">消息 #2</text>
+  <text x="166" y="82" font-size="11" fill="#56625b">模型 → 你</text>
+  <text x="166" y="106" font-size="11" fill="#17211c">开口点菜：</text>
+  <text x="166" y="124" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">list_events()</text>
 
-  <!-- 消息 #3 -->
-  <rect x="336" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="348" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">消息 #3</text>
-  <text x="348" y="86" font-family="sans-serif" font-size="11" fill="#64748b">你 → 模型</text>
-  <text x="348" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">工具结果：</text>
-  <text x="348" y="126" font-family="sans-serif" font-size="11" fill="#047857">[查到 4 个日程]</text>
+  <rect x="294" y="42" width="132" height="98" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="306" y="64" font-size="12.5" font-weight="600" fill="#1d6b52">消息 #3</text>
+  <text x="306" y="82" font-size="11" fill="#56625b">你 → 模型</text>
+  <text x="306" y="106" font-size="11" fill="#17211c">工具结果：</text>
+  <text x="306" y="124" font-size="11" fill="#1d6b52">[查到 4 个日程]</text>
 
-  <!-- 消息 #4 -->
-  <rect x="494" y="46" width="146" height="96" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="506" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">消息 #4</text>
-  <text x="506" y="86" font-family="sans-serif" font-size="11" fill="#64748b">模型 → 你</text>
-  <text x="506" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">最终交卷：</text>
-  <text x="506" y="126" font-family="monospace" font-size="10.5" fill="#6d28d9">final_result(...)</text>
+  <rect x="434" y="42" width="132" height="98" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="446" y="64" font-size="12.5" font-weight="600" fill="#17211c">消息 #4</text>
+  <text x="446" y="82" font-size="11" fill="#56625b">模型 → 你</text>
+  <text x="446" y="106" font-size="11" fill="#17211c">最终交卷：</text>
+  <text x="446" y="124" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">final_result()</text>
 
-  <!-- 消息 #5 -->
-  <rect x="652" y="46" width="148" height="96" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="664" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#334155">消息 #5</text>
-  <text x="664" y="86" font-family="sans-serif" font-size="11" fill="#64748b">框架内部记账</text>
-  <text x="664" y="108" font-family="sans-serif" font-size="11.5" fill="#1e293b">盖章收工：</text>
-  <text x="664" y="126" font-family="sans-serif" font-size="11" fill="#475569">final_result 已处理</text>
+  <rect x="574" y="42" width="132" height="98" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="586" y="64" font-size="12.5" font-weight="600" fill="#17211c">消息 #5</text>
+  <text x="586" y="82" font-size="11" fill="#56625b">框架内部记账</text>
+  <text x="586" y="106" font-size="11" fill="#17211c">盖章收工：</text>
+  <text x="586" y="124" font-size="11" fill="#56625b">已处理回执</text>
 
-  <!-- 范围条 1：第 1 次请求 -->
-  <rect x="20" y="160" width="146" height="28" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="30" y="178" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">第 1 次请求：带 1 条</text>
+  <!-- 3 条对齐跨度条 -->
+  <rect x="14" y="154" width="132" height="30" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="173" font-size="11" font-weight="600" fill="#17211c">第 1 次请求（1 条）</text>
 
-  <!-- 范围条 2：第 2 次请求 -->
-  <rect x="20" y="198" width="462" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-  <text x="32" y="216" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">第 2 次请求（模型会失忆，必须全量重传）：打包带走 #1 + #2 + #3（共 3 条）</text>
+  <rect x="14" y="192" width="412" height="30" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="26" y="211" font-size="11" font-weight="600" fill="#1d6b52">第 2 次请求（模型会失忆，重传）：打包 #1 + #2 + #3（共 3 条）</text>
 
-  <!-- 范围条 3：结束总计 -->
-  <rect x="20" y="236" width="780" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
-  <text x="32" y="255" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e293b">整次运行结束：一共发出 2 次模型请求，result.all_messages() 历史记录里共有 5 条消息</text>
+  <rect x="14" y="230" width="692" height="30" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="249" font-size="11" font-weight="600" fill="#17211c">运行结束：共 2 次模型请求，历史记录存 5 条消息（#5 仅本地补记账，不花钱不发请求）</text>
+
+  <text x="0" y="296" font-size="11" fill="#56625b">括号配对规则：#2 对应 #3，#4（final_result）必须补 #5 回执，否则多轮接着聊时 API 会拒答。</text>
 </svg>
 ```
 
@@ -251,38 +252,50 @@ END:VEVENT
 **本次学习重点澄清的误区**：假设我们要查 **`2026-12-02`（星期三）** 的日程，为什么只用 `icalendar` 会漏掉 **12 月 2 日那场团队周会**？
 
 ```svg
-<svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="310" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 338" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+    <marker id="headMuted" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#56625b" />
+    </marker>
+  </defs>
 
-  <!-- 顶部原始文件卡片 -->
-  <rect x="20" y="16" width="780" height="76" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="36" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">原始 .ics 文件内容（现在我们要查询：2026-12-02 星期三 的全部日程）</text>
-  <text x="36" y="60" font-family="sans-serif" font-size="12" fill="#334155">卡片 1：Team sync ｜ 写死日期 2026-11-04 09:30 ｜ 附注 RRULE:FREQ=WEEKLY（每周三重复）</text>
-  <text x="36" y="80" font-family="sans-serif" font-size="12" fill="#334155">卡片 2：Mom's birthday ｜ 2026-12-02 (全天)       卡片 3：Dentist ｜ 2026-12-02 15:00</text>
+  <!-- 顶部原始 .ics 文件 -->
+  <rect x="0" y="0" width="720" height="98" rx="10" fill="#f3f6f4" />
+  <text x="14" y="25" font-size="12" font-weight="600" fill="#56625b">原始 .ics 文件内容</text>
+  <text x="706" y="25" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">目标查询：2026-12-02 (周三)</text>
+  <rect x="14" y="38" width="692" height="48" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="58" font-size="11.5" fill="#17211c">卡片 1：Team sync ｜ 写死日期 2026-11-04 09:30 ｜ 附注 RRULE:FREQ=WEEKLY（每周三重复）</text>
+  <text x="28" y="76" font-size="11.5" fill="#56625b">卡片 2：Mom's birthday（12-02 全天）   ·   卡片 3：Dentist（12-02 15:00）</text>
 
-  <!-- 两条分叉连线 -->
-  <path d="M210 92 L210 112" stroke="#f59e0b" stroke-width="2" fill="none"/>
-  <path d="M610 92 L610 112" stroke="#10b981" stroke-width="2" fill="none"/>
+  <!-- 共干分叉 -->
+  <path d="M 360 98 V 120 H 176 V 138" fill="none" stroke="#56625b" stroke-width="1.2" marker-end="url(#headMuted)" />
+  <path d="M 360 120 H 544 V 138" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="372" y="114" font-size="11" fill="#56625b">筛选 12-02 当天日程</text>
 
-  <!-- 左卡：只用 icalendar -->
-  <rect x="20" y="112" width="378" height="180" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="36" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309">只用 icalendar（死板文字拆包，不会算账）</text>
-  <text x="36" y="162" font-family="sans-serif" font-size="12" fill="#475569">它只把文本拆成字典，原封不动抄下 RRULE，不推算：</text>
-  <text x="36" y="188" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">✗ 卡片 1 写着 11-04 ≠ 12-02 → 被跳过！</text>
-  <text x="36" y="208" font-family="sans-serif" font-size="12" fill="#dc2626">   导致 12-02 当天的团队周会直接漏掉（旷会！）</text>
-  <text x="36" y="234" font-family="sans-serif" font-size="12" fill="#047857">✓ 卡片 2 写着 12-02 → 找到妈妈生日</text>
-  <text x="36" y="254" font-family="sans-serif" font-size="12" fill="#047857">✓ 卡片 3 写着 12-02 → 找到看牙医</text>
-  <text x="36" y="280" font-family="sans-serif" font-size="11" fill="#92400e">定位：翻译官——只负责把 .ics 文本读进 Python 对象</text>
+  <!-- 左面板：只用 icalendar -->
+  <rect x="0" y="146" width="352" height="168" rx="10" fill="#f3f6f4" />
+  <text x="14" y="171" font-size="12" font-weight="600" fill="#56625b">只用 icalendar（死板文字拆包，不会算账）</text>
+  <rect x="14" y="184" width="324" height="116" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="205" font-size="11" fill="#56625b">只把文本拆成字典，原样抄下 RRULE 不推算：</text>
+  <text x="28" y="227" font-size="11.5" font-weight="600" fill="#b42318">漏掉：卡片 1 写着 11-04 ≠ 12-02（周会旷会）</text>
+  <text x="28" y="248" font-size="11" fill="#17211c">找到：12-02 全天 Mom's birthday</text>
+  <text x="28" y="266" font-size="11" fill="#17211c">找到：12-02 15:00 Dentist</text>
+  <text x="28" y="288" font-size="11" fill="#8a4b12">定位：翻译官，只负责把 .ics 文本读进对象</text>
 
-  <!-- 右卡：加上 recurring_ical_events -->
-  <rect x="422" y="112" width="378" height="180" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="438" y="138" font-family="sans-serif" font-size="13" font-weight="bold" fill="#047857">加上 recurring_ical_events（日历计算器）</text>
-  <text x="438" y="162" font-family="sans-serif" font-size="12" fill="#475569">读懂 RRULE:WEEKLY，自动一路往后加 7 天展开：</text>
-  <text x="438" y="188" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">11-04 → 11-11 → 11-18 → 11-25 → 12-02 ✓</text>
-  <text x="438" y="212" font-family="sans-serif" font-size="12" fill="#047857">✓ 算出 12-02 09:30 Team sync（start 已换成当天）</text>
-  <text x="438" y="234" font-family="sans-serif" font-size="12" fill="#047857">✓ 12-02 全天 Mom's birthday</text>
-  <text x="438" y="254" font-family="sans-serif" font-size="12" fill="#047857">✓ 12-02 15:00 Dentist</text>
-  <text x="438" y="280" font-family="sans-serif" font-size="11" fill="#047857">定位：计算器——处理每周/每月/跳过某天等复杂重复规则</text>
+  <!-- 右面板（焦点）：加上 recurring_ical_events -->
+  <rect x="368.6" y="146.6" width="350.8" height="166.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="171" font-size="12" font-weight="600" fill="#1d6b52">加上 recurring_ical_events（日历计算器）</text>
+  <rect x="382" y="184" width="324" height="116" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="205" font-size="11" fill="#56625b">读懂 RRULE:WEEKLY，按周往后自动展开：</text>
+  <text x="396" y="227" font-size="10.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">11-04 → 11-11 → 11-18 → 11-25 → 12-02</text>
+  <text x="396" y="248" font-size="11" fill="#17211c">算出：12-02 09:30 Team sync（已换当天）</text>
+  <text x="396" y="266" font-size="11" fill="#17211c">找到：12-02 妈妈生日 + 15:00 Dentist</text>
+  <text x="396" y="288" font-size="11" fill="#56625b">定位：计算器，处理每周/每月/跳过某天等规则</text>
+
+  <text x="0" y="332" font-size="11" fill="#56625b">两库分工明确：icalendar 解析文本结构，recurring_ical_events 在窗口内展开重复日程。</text>
 </svg>
 ```
 
@@ -380,44 +393,42 @@ async def list_events(start: date, end: date) -> list[Event]:
    - 用二元组 `(是不是带时刻, start)` 后：全天事件第一位是 `False (0)`，定时事件第一位是 `True (1)`——比较时先比第一位，既彻底避免类型冲突，又天然把**全天事件排在最前面，定时事件按时间顺排**。
 
 ```svg
-<svg viewBox="0 0 820 268" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="268" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 278" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：为什么 until 要 end + 1 天 -->
+  <rect x="0" y="0" width="352" height="252" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">细节 A：为什么 until 要 end + 1 天？</text>
+  <text x="14" y="46" font-size="11" fill="#56625b">例：查 11 月 27 日整天（start=27, end=27）</text>
 
-  <!-- 左卡：为什么 end 要加 1 天 -->
-  <rect x="20" y="16" width="378" height="236" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="36" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">细节 A：为什么 until 要 end + 1 天？</text>
-  <text x="36" y="64" font-family="sans-serif" font-size="11.5" fill="#475569">例：查 11 月 27 日一整天（start=27, end=27）</text>
+  <rect x="14" y="60" width="324" height="72" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="83" font-size="12" font-weight="600" fill="#b42318">不加 1 天：窗口宽度为 0（查不到任何事）</text>
+  <line x1="28" y1="100" x2="28" y2="112" stroke="#b42318" stroke-width="2" />
+  <text x="40" y="110" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">since = until = 11-27 00:00（同一点）</text>
 
-  <!-- 错误示范 -->
-  <rect x="34" y="78" width="350" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="46" y="98" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">✗ 不加 1 天：窗口宽度为 0（查不到任何事！）</text>
-  <circle cx="80" cy="120" r="5" fill="#dc2626"/>
-  <text x="94" y="124" font-family="sans-serif" font-size="11" fill="#7f1d1d">since = until = 11-27 00:00:00（同一点）</text>
+  <rect x="14" y="142" width="324" height="96" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="28" y="165" font-size="12" font-weight="600" fill="#1d6b52">end + timedelta(days=1)：包住完整 24h</text>
+  <line x1="28" y1="190" x2="320" y2="190" stroke="#1d6b52" stroke-width="3" />
+  <line x1="28" y1="184" x2="28" y2="196" stroke="#1d6b52" stroke-width="2" />
+  <rect x="316" y="186" width="8" height="8" rx="4" fill="#ffffff" stroke="#1d6b52" stroke-width="2" />
+  <text x="28" y="218" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">11-27 00:00 (since)</text>
+  <text x="324" y="218" text-anchor="end" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">11-28 00:00 (until)</text>
 
-  <!-- 正确示范 -->
-  <rect x="34" y="148" width="350" height="88" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
-  <text x="46" y="168" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">✓ end + timedelta(days=1)：严丝合缝包住 24h</text>
-  <path d="M56 196 L354 196" stroke="#10b981" stroke-width="5" fill="none"/>
-  <circle cx="56" cy="196" r="5.5" fill="#10b981"/>
-  <circle cx="354" cy="196" r="5.5" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
-  <text x="46" y="218" font-family="sans-serif" font-size="10.5" fill="#047857">11-27 00:00 (since)</text>
-  <text x="256" y="218" font-family="sans-serif" font-size="10.5" fill="#047857">11-28 00:00 (until)</text>
+  <!-- 右面板：二元组排序防崩溃 -->
+  <rect x="368" y="0" width="352" height="252" rx="10" fill="#f3f6f4" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#56625b">细节 B：二元组排序为何能防崩溃？</text>
+  <text x="382" y="46" font-size="11" fill="#b42318">直接比较 date &lt; datetime 会报 TypeError</text>
 
-  <!-- 右卡：二元组排序巧思 -->
-  <rect x="422" y="16" width="378" height="236" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="438" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#6d28d9">细节 B：二元组排序为何能防崩溃？</text>
-  <text x="438" y="64" font-family="sans-serif" font-size="11.5" fill="#dc2626">直接比 date &lt; datetime 会报 TypeError！</text>
+  <rect x="382" y="60" width="324" height="44" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="396" y="86" font-size="10.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">1. (False, 12-02)       → 全天：妈妈生日</text>
 
-  <rect x="436" y="80" width="350" height="36" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="448" y="102" font-family="monospace" font-size="11.5" font-weight="bold" fill="#b45309">1. (False, 12-02)       → 全天：妈妈生日</text>
+  <rect x="382" y="114" width="324" height="44" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="140" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">2. (True,  12-02 09:30) → 定时：团队周会</text>
 
-  <rect x="436" y="126" width="350" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="448" y="148" font-family="monospace" font-size="11.5" fill="#1d4ed8">2. (True,  12-02 09:30) → 定时：团队周会</text>
+  <rect x="382" y="168" width="324" height="44" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="194" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">3. (True,  12-02 15:00) → 定时：看牙医</text>
 
-  <rect x="436" y="172" width="350" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="448" y="194" font-family="monospace" font-size="11.5" fill="#1d4ed8">3. (True,  12-02 15:00) → 定时：看牙医</text>
+  <text x="382" y="236" font-size="11" fill="#56625b">先比第 1 位 (False=0 &lt; True=1)，全天稳排最前</text>
 
-  <text x="438" y="232" font-family="sans-serif" font-size="11.5" fill="#475569">先比第 1 位 (False=0 &lt; True=1)，全天稳排最前！</text>
+  <text x="0" y="272" font-size="11" fill="#56625b">半开区间 [since, until) 避免单日查询为空；二元组排序键规避 date 与 datetime 跨类型比较。</text>
 </svg>
 ```
 

@@ -21,30 +21,36 @@ source: Antigravity
 - **加上 3a 的 5 行代码**：只用 **1 次请求、4 秒**，精准把明天给牙医打电话的提醒改到了下午 4:00！
 
 ```svg
-<svg viewBox="0 0 820 245" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="245" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 278" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：2c 失忆翻车 -->
+  <rect x="0" y="0" width="352" height="252" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">2c 失忆机器人：收到“改成四点吧”</text>
 
-  <!-- 左卡：2c 失忆翻车 -->
-  <rect x="20" y="16" width="378" height="212" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="1.8"/>
-  <text x="36" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">2c 失忆机器人：收到“改成四点吧”</text>
-  <rect x="34" y="56" width="350" height="92" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="46" y="78" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">请求里只有 1 条消息：“Make it 4pm instead.”</text>
-  <text x="46" y="98" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">找不到“它”是谁 → 疯狂翻邮件、翻日历、甚至</text>
-  <text x="46" y="118" font-family="sans-serif" font-size="11.5" fill="#7f1d1d">上网搜自己的指令与收件箱人名……</text>
-  <text x="46" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">最后瞎回一句闲聊，牙医提醒纹丝不动！</text>
-  <text x="36" y="176" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">耗时：326 秒（给出回复那次 9 请求 / 154s）</text>
-  <text x="36" y="200" font-family="sans-serif" font-size="12" fill="#7f1d1d">末次输入膨胀到：7,991 tokens</text>
+  <rect x="14" y="42" width="324" height="116" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="64" font-size="11.5" font-weight="600" fill="#b42318">请求只有 1 条：“Make it 4pm instead.”</text>
+  <text x="28" y="86" font-size="11" fill="#56625b">不知道“它”是谁 → 疯狂翻邮件、查日历，</text>
+  <text x="28" y="106" font-size="11" fill="#56625b">甚至上网搜自己的系统指令与收件箱人名……</text>
+  <text x="28" y="132" font-size="11" font-weight="600" fill="#b42318">最后瞎回一句闲聊，牙医提醒纹丝不动。</text>
 
-  <!-- 右卡：3a 加上记忆本 -->
-  <rect x="422" y="16" width="378" height="212" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="438" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#047857">3a 记忆本机器人：加了 5 行代码之后</text>
-  <rect x="436" y="56" width="350" height="92" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
-  <text x="448" y="78" font-family="sans-serif" font-size="11.5" fill="#065f46">请求里打包带齐全部 4 条消息（上一轮牙医提醒 +</text>
-  <text x="448" y="98" font-family="sans-serif" font-size="11.5" fill="#065f46">模型回复 + 收尾回执 + “Make it 4pm instead.”）</text>
-  <text x="448" y="118" font-family="sans-serif" font-size="11.5" fill="#065f46">秒懂“它”就是明天 3 点的牙医提醒！</text>
-  <text x="448" y="138" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">直接调用 final_result 把提醒改成下午 4:00 ✓</text>
-  <text x="438" y="176" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">耗时：仅 1 次请求、4 秒搞定！</text>
-  <text x="438" y="200" font-family="sans-serif" font-size="12" fill="#065f46">输入 token：仅从 561 涨到 937 tokens</text>
+  <rect x="14" y="170" width="324" height="68" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="195" font-size="12" font-weight="600" fill="#b42318">耗时：326 秒（成功那次 9 请求 / 154s）</text>
+  <text x="28" y="218" font-size="11" fill="#56625b">末次输入膨胀到：7,991 tokens</text>
+
+  <!-- 右面板（焦点）：3a 加上记忆本 -->
+  <rect x="368.6" y="0.6" width="350.8" height="250.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#1d6b52">3a 记忆本机器人：加了 5 行代码之后</text>
+
+  <rect x="382" y="42" width="324" height="116" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="64" font-size="11.5" font-weight="600" fill="#1d6b52">请求带齐全部 4 条消息（上一轮 + 追问）</text>
+  <text x="396" y="86" font-size="11" fill="#56625b">含：上一轮牙医提醒 + 回复 + 回执 + 新追问</text>
+  <text x="396" y="106" font-size="11" fill="#56625b">秒懂“它”就是明天 3 点的牙医提醒，</text>
+  <text x="396" y="132" font-size="11" font-weight="600" fill="#17211c">直接调用 final_result 把提醒改到 4:00。</text>
+
+  <rect x="382" y="170" width="324" height="68" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="195" font-size="12" font-weight="600" fill="#1d6b52">耗时：仅 1 次请求、4 秒搞定</text>
+  <text x="396" y="218" font-size="11" fill="#56625b">输入 token：仅从 561 涨到 937 tokens</text>
+
+  <text x="0" y="272" font-size="11" fill="#56625b">同题实测：把历史列表递进 message_history 后，追问从 326 秒盲搜降到 4 秒一次命中。</text>
 </svg>
 ```
 
@@ -216,37 +222,41 @@ async def main() -> None:
 2. **如果错写成 `searches(result.all_messages())` 就会“翻旧账社死”**：只要第 1 轮问过一次联网问题（比如查湖人比分），以后第 2、3、4 轮哪怕只闲聊设提醒，每条回复尾巴都会把第 1 轮搜过的词反复贴一遍！
 
 ```svg
-<svg viewBox="0 0 820 278" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="278" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 318" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 顶部场景栏 -->
+  <rect x="0" y="0" width="720" height="54" rx="10" fill="#f3f6f4" />
+  <text x="14" y="23" font-size="11.5" font-weight="600" fill="#17211c">场景：第 1 轮问“湖人昨晚赢了吗”（上网搜了 Lakers）→ 第 2 轮说“明晚 3 点提醒看回放”（没搜网）</text>
+  <text x="14" y="42" font-size="11" fill="#56625b">第 2 轮结束后，result 提供两个截然不同的消息切片视角：</text>
 
-  <!-- 顶部场景条 -->
-  <rect x="20" y="14" width="780" height="54" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="36" y="36" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">场景：第 1 轮问“湖人昨晚赢了吗？”（上网搜了 Lakers） → 第 2 轮说“明晚 3 点提醒看回放”（没搜网）</text>
-  <text x="36" y="56" font-family="sans-serif" font-size="11.5" fill="#475569">第 2 轮运行结束后，result 提供两个截然不同的切片视角：</text>
+  <!-- 左面板：all_messages() -->
+  <rect x="0" y="70" width="352" height="222" rx="10" fill="#f3f6f4" />
+  <text x="14" y="95" font-size="12" font-weight="600" fill="#56625b">result.all_messages()（整本大账：旧 + 新）</text>
 
-  <!-- 左卡：all_messages() -->
-  <rect x="20" y="84" width="378" height="178" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="36" y="110" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">result.all_messages()（整本大账：旧 + 新）</text>
-  <rect x="34" y="124" width="350" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="44" y="143" font-family="sans-serif" font-size="11.5" fill="#1e3a8a">包含：[第 1 轮全部消息(含 Lakers 搜索) + 第 2 轮消息]</text>
-  <text x="44" y="160" font-family="sans-serif" font-size="11" fill="#3b82f6">正确用途：存回 histories[chat_id]，把记忆延续到下一轮 ✓</text>
+  <rect x="14" y="108" width="324" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="130" font-size="11" fill="#17211c">包含：[第 1 轮(含 Lakers 搜索) + 第 2 轮]</text>
+  <text x="28" y="151" font-size="11" fill="#56625b">正确用途：存回 histories[chat_id]，</text>
+  <text x="28" y="170" font-size="11" fill="#56625b">把完整记忆延续到下一轮对话。</text>
 
-  <rect x="34" y="178" width="350" height="70" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="44" y="198" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">✗ 千万别丢给 searches()！否则翻旧账社死：</text>
-  <text x="44" y="218" font-family="sans-serif" font-size="11" fill="#7f1d1d">“好的，已设好提醒！”</text>
-  <text x="44" y="236" font-family="monospace" font-size="10.5" fill="#dc2626">Searched: Lakers game last night  ← 每轮都挂着！</text>
+  <rect x="14" y="194" width="324" height="84" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="216" font-size="11.5" font-weight="600" fill="#b42318">别丢给 searches()：否则翻旧账社死</text>
+  <text x="28" y="238" font-size="11" fill="#56625b">“好的，已设好提醒！”</text>
+  <text x="28" y="260" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#b42318">Searched: Lakers game  ← 每轮都挂着</text>
 
-  <!-- 右卡：new_messages() -->
-  <rect x="422" y="84" width="378" height="178" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="438" y="110" font-family="sans-serif" font-size="13" font-weight="bold" fill="#047857">result.new_messages()（只切本轮新增）</text>
-  <rect x="436" y="124" width="350" height="44" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-  <text x="446" y="143" font-family="sans-serif" font-size="11.5" fill="#065f46">按整理后的 new_message_index 切出：[只有第 2 轮消息]</text>
-  <text x="446" y="160" font-family="sans-serif" font-size="11" fill="#047857">正确用途：传给 searches()，只检查刚刚这一轮有没有搜网 ✓</text>
+  <!-- 右面板（焦点）：new_messages() -->
+  <rect x="368.6" y="70.6" width="350.8" height="220.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="95" font-size="12" font-weight="600" fill="#1d6b52">result.new_messages()（只切本轮新增）</text>
 
-  <rect x="436" y="178" width="350" height="70" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
-  <text x="446" y="198" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">✓ 本轮没搜网 → 返回空列表 []，干净跳过：</text>
-  <text x="446" y="218" font-family="sans-serif" font-size="11.5" fill="#065f46">“好的，已设好明天 3 点提醒！”（尾巴清爽不贴旧账）</text>
-  <text x="446" y="238" font-family="sans-serif" font-size="11" fill="#047857">如果本轮确实搜网了，才只展示本轮的新搜索词。</text>
+  <rect x="382" y="108" width="324" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="130" font-size="11" fill="#17211c">按整理后的 new_message_index 切出第 2 轮</text>
+  <text x="396" y="151" font-size="11" fill="#56625b">正确用途：传给 searches()，只检查</text>
+  <text x="396" y="170" font-size="11" fill="#56625b">刚刚这一轮有没有触发上网搜索。</text>
+
+  <rect x="382" y="194" width="324" height="84" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="216" font-size="11.5" font-weight="600" fill="#1d6b52">本轮没搜网 → 返回 []，干净跳过</text>
+  <text x="396" y="238" font-size="11" fill="#17211c">“好的，已设好明天 3 点提醒！”</text>
+  <text x="396" y="260" font-size="11" fill="#56625b">若本轮确实搜网，才只展示本轮新词。</text>
+
+  <text x="0" y="312" font-size="11" fill="#56625b">分工清晰：写回历史用 all_messages()，检查本轮搜索词等副产物用 new_messages()。</text>
 </svg>
 ```
 
@@ -272,43 +282,52 @@ flowchart TD
 上一轮末尾的回执是 `ModelRequest`，新一轮用户的提问也是 `ModelRequest`。很多模型服务商**不允许两个 `ModelRequest` 紧挨着出现**，所以第 3 站整理历史（`_clean_message_history`）时会把相邻两个 `ModelRequest` **合并成 1 条**！
 
 ```svg
-<svg viewBox="0 0 820 262" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="262" rx="12" fill="#f8fafc"/>
-  <text x="24" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1e293b">算术揭秘：为什么 10 条旧消息 + 5 条新消息，存下来只有 14 条？</text>
+<svg viewBox="0 0 720 302" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
-  <!-- 上半部：合并前 -->
-  <rect x="20" y="46" width="230" height="74" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="34" y="70" font-family="sans-serif" font-size="12" font-weight="bold" fill="#475569">旧消息 #1 ~ #9</text>
-  <text x="34" y="92" font-family="sans-serif" font-size="11.5" fill="#64748b">（前两轮问答与工具记录）</text>
+  <rect x="0" y="0" width="720" height="276" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">算术揭秘：为什么 10 条旧消息 + 5 条新消息，存下来只有 14 条？</text>
 
-  <rect x="264" y="46" width="248" height="74" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="278" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b45309">旧消息 #10（ModelRequest）</text>
-  <text x="278" y="88" font-family="monospace" font-size="11" fill="#78350f">ToolReturnPart:</text>
-  <text x="278" y="106" font-family="monospace" font-size="10.5" fill="#78350f">"Final result processed."</text>
+  <!-- 上排：合并前 -->
+  <rect x="14" y="42" width="178" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="70" font-size="12" font-weight="600" fill="#17211c">旧消息 #1 ~ #9</text>
+  <text x="28" y="92" font-size="11" fill="#56625b">前两轮问答与工具记录</text>
 
-  <rect x="526" y="46" width="274" height="74" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="540" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">新消息第 1 条（也是 ModelRequest!）</text>
-  <text x="540" y="88" font-family="monospace" font-size="11" fill="#1e3a8a">UserPromptPart:</text>
-  <text x="540" y="106" font-family="sans-serif" font-size="11" fill="#1e3a8a">"那天下午两点有空吗？"</text>
+  <rect x="204" y="42" width="244" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="218" y="64" font-size="11.5" font-weight="600" fill="#8a4b12">旧消息 #10（ModelRequest）</text>
+  <text x="218" y="84" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">ToolReturnPart:</text>
+  <text x="218" y="102" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">"Final result processed."</text>
 
-  <!-- 合并箭头 -->
-  <path d="M388 120 L388 144 L520 144 L520 156" stroke="#ef4444" stroke-width="2" fill="none"/>
-  <path d="M660 120 L660 144 L520 144" stroke="#ef4444" stroke-width="2" fill="none"/>
-  <text x="272" y="140" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">第 3 站 _clean_message_history 合并相邻请求！</text>
+  <rect x="460" y="42" width="246" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="474" y="64" font-size="11.5" font-weight="600" fill="#17211c">新消息第 1 条（ModelRequest）</text>
+  <text x="474" y="84" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">UserPromptPart:</text>
+  <text x="474" y="102" font-size="10.5" fill="#56625b">"那天下午两点有空吗？"</text>
 
-  <!-- 下半部：合并后 -->
-  <rect x="20" y="160" width="230" height="82" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="34" y="196" font-family="sans-serif" font-size="12" font-weight="bold" fill="#475569">旧消息 #1 ~ #9（9 条）</text>
+  <!-- 共干合并箭头 -->
+  <path d="M 326 118 V 142 H 583 V 118" fill="none" stroke="#56625b" stroke-width="1.2" />
+  <path d="M 377 142 V 166" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="14" y="150" font-size="11" font-weight="600" fill="#8a4b12">第 3 站 _clean_message_history 合并相邻请求</text>
 
-  <rect x="264" y="160" width="380" height="82" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8"/>
-  <text x="278" y="182" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">合体成 1 条 ModelRequest（含 2 个 parts）</text>
-  <text x="278" y="204" font-family="monospace" font-size="10.5" fill="#065f46">1) ToolReturnPart("Final result processed.")</text>
-  <text x="278" y="224" font-family="monospace" font-size="10.5" fill="#065f46">2) UserPromptPart("那天下午两点有空吗？")</text>
+  <!-- 下排：合并后 -->
+  <rect x="14" y="174" width="178" height="86" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="210" font-size="12" font-weight="600" fill="#17211c">旧消息 #1 ~ #9</text>
+  <text x="28" y="232" font-size="11" fill="#56625b">共 9 条</text>
 
-  <rect x="658" y="160" width="142" height="82" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
-  <text x="670" y="188" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">本轮剩余 4 条</text>
-  <text x="670" y="212" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">9 + 1 + 4 = 14！</text>
-  <text x="670" y="230" font-family="sans-serif" font-size="10.5" fill="#64748b">勿手算，信 new_messages</text>
+  <rect x="204" y="174" width="346" height="86" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="218" y="198" font-size="12" font-weight="600" fill="#1d6b52">合体成 1 条 ModelRequest（含 2 个 parts）</text>
+  <text x="218" y="220" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">1) ToolReturnPart("Final result processed.")</text>
+  <text x="218" y="240" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">2) UserPromptPart("那天下午两点有空吗？")</text>
+
+  <rect x="562" y="174" width="144" height="86" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="576" y="200" font-size="12" font-weight="600" fill="#17211c">本轮剩余 4 条</text>
+  <text x="576" y="222" font-size="11.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#1d6b52">9 + 1 + 4 = 14</text>
+  <text x="576" y="243" font-size="10.5" fill="#56625b">勿手算，信框架</text>
+
+  <text x="0" y="296" font-size="11" fill="#56625b">许多模型服务商禁止两个 ModelRequest 紧挨出现；取本轮消息请始终用 new_messages()。</text>
 </svg>
 ```
 

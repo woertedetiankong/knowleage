@@ -33,39 +33,42 @@ source: Antigravity
 把之前的**函数工具（Function Tool）**和今天的**原生工具（Native Tool）**放一起，就像你给远程“私人顾问（AI 模型）”打电话办事（[视频 01:42](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02c?t=102)）：
 
 ```svg
-<svg viewBox="0 0 820 315" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="315" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 326" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：函数工具 -->
+  <rect x="0" y="0" width="352" height="300" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">函数工具 Function Tool</text>
+  <text x="338" y="26" text-anchor="end" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">list_events / search</text>
 
-  <!-- 标题栏 -->
-  <text x="24" y="34" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">图 1：两种工具全方位对比 —— “自己跑腿” vs “服务商原地代查”</text>
+  <rect x="14" y="42" width="324" height="244" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="66" font-size="12" font-weight="600" fill="#17211c">比喻：你亲自跑腿翻桌上的本子</text>
+  <text x="28" y="92" font-size="11" fill="#56625b">执行位置：你的 Python 代码（越线到本机跑）</text>
+  <text x="28" y="114" font-size="11" fill="#56625b">请求次数：每次调用多发 1 次回程请求</text>
+  <text x="28" y="136" font-size="11" fill="#17211c">控制权高：能校验入参、能抛 ModelRetry</text>
+  <text x="28" y="158" font-size="11" fill="#56625b">额外费用：无额外工具费（仅耗对话 token）</text>
+  <text x="28" y="180" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">ToolCallPart + ToolReturnPart</text>
+  <text x="28" y="202" font-size="11" fill="#56625b">离线测试：TestModel 自动调用 + 假 Deps</text>
+  <line x1="28" y1="226" x2="324" y2="226" stroke="#c9d3cd" stroke-width="1" />
+  <text x="28" y="252" font-size="11.5" font-weight="600" fill="#17211c">特点：可控、可重试，但多一趟往返延迟</text>
+  <text x="28" y="272" font-size="11" fill="#56625b">适合访问你的私有日历、邮箱与本地数据库</text>
 
-  <!-- 左卡：函数工具 -->
-  <rect x="20" y="50" width="380" height="248" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <rect x="34" y="64" width="352" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="48" y="87" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8">函数工具 Function Tool（list_events / search_email）</text>
+  <!-- 右面板（焦点）：原生工具 -->
+  <rect x="368.6" y="0.6" width="350.8" height="298.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#1d6b52">原生工具 Native Tool</text>
+  <text x="706" y="26" text-anchor="end" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">WebSearch()</text>
 
-  <text x="36" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#334155">比喻：你亲自跑腿翻桌上的本子</text>
-  <text x="36" y="146" font-family="sans-serif" font-size="11.5" fill="#475569">• 谁来执行：你的 Python 代码（越过“界线”到线下运行）</text>
-  <text x="36" y="168" font-family="sans-serif" font-size="11.5" fill="#475569">• 请求次数：每次调用都要多发 1 次回程请求（回头箭头）</text>
-  <text x="36" y="190" font-family="sans-serif" font-size="11.5" fill="#047857">• 控制权高：看得到参数、能校验、能抛 ModelRetry 要求重试</text>
-  <text x="36" y="212" font-family="sans-serif" font-size="11.5" fill="#475569">• 额外费用：无额外工具费（仅消耗对话 token）</text>
-  <text x="36" y="234" font-family="sans-serif" font-size="11.5" fill="#475569">• 消息记录：ToolCallPart + 本机发回 ToolReturnPart</text>
-  <text x="36" y="256" font-family="sans-serif" font-size="11.5" fill="#475569">• 离线测试：TestModel 可直接自动调用，通过假 Deps 测</text>
-  <text x="36" y="282" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1d4ed8">核心特点：可控、可重试，但多一趟往返延迟</text>
+  <rect x="382" y="42" width="324" height="244" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="66" font-size="12" font-weight="600" fill="#17211c">比喻：顾问桌上有电脑，你允许他顺手搜</text>
+  <text x="396" y="92" font-size="11" fill="#56625b">执行位置：Google 服务端原地跑（本机零代码）</text>
+  <text x="396" y="114" font-size="11" font-weight="600" fill="#1d6b52">请求次数：不越线，同一次请求完成（+0 次）</text>
+  <text x="396" y="136" font-size="11" fill="#8a4b12">控制权低：不能提前检查搜索词或拦截重试</text>
+  <text x="396" y="158" font-size="11" fill="#b42318">额外费用：Gemini 3 按每个搜索词单独收费</text>
+  <text x="396" y="180" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">NativeToolCall + NativeToolReturn</text>
+  <text x="396" y="202" font-size="11" fill="#56625b">离线测试：TestModel 拒绝，须 FunctionModel</text>
+  <line x1="396" y1="226" x2="692" y2="226" stroke="#c9d3cd" stroke-width="1" />
+  <text x="396" y="252" font-size="11.5" font-weight="600" fill="#1d6b52">特点：省一趟往返，但交出控制权且按词计费</text>
+  <text x="396" y="272" font-size="11" fill="#56625b">适合获取公网实时信息，声明即用无需写实现</text>
 
-  <!-- 右卡：原生工具 -->
-  <rect x="420" y="50" width="380" height="248" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <rect x="434" y="64" width="352" height="36" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-  <text x="448" y="87" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">原生工具 Native Tool（capabilities=[WebSearch()]）</text>
-
-  <text x="436" y="122" font-family="sans-serif" font-size="12" font-weight="bold" fill="#334155">比喻：顾问桌上有电脑，你口头允许他顺手搜</text>
-  <text x="436" y="146" font-family="sans-serif" font-size="11.5" fill="#475569">• 谁来执行：Google 服务端原地运行（本机代码啥都不跑）</text>
-  <text x="436" y="168" font-family="sans-serif" font-size="11.5" fill="#047857">• 请求次数：不越界！在同一次请求里做完（+0 次额外请求）</text>
-  <text x="436" y="190" font-family="sans-serif" font-size="11.5" fill="#b45309">• 控制权低：无法提前检查搜索词、无法拦截、无法要求重试</text>
-  <text x="436" y="212" font-family="sans-serif" font-size="11.5" fill="#dc2626">• 额外费用：Gemini 3 按每个搜索词额外收费（token 之外）</text>
-  <text x="436" y="234" font-family="sans-serif" font-size="11.5" fill="#475569">• 消息记录：NativeToolCallPart + NativeToolReturnPart</text>
-  <text x="436" y="256" font-family="sans-serif" font-size="11.5" fill="#475569">• 离线测试：TestModel 拒绝！必须用 FunctionModel 扮演 Google</text>
-  <text x="436" y="282" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">核心特点：省一趟往返，但交出控制权且按词计费</text>
+  <text x="0" y="320" font-size="11" fill="#56625b">核心取舍：函数工具把控制权留在本机，原生工具换取零额外往返延迟。</text>
 </svg>
 ```
 
@@ -76,88 +79,75 @@ source: Antigravity
 想彻底看懂 2c，最重要的是把整条**“输入 → 处理 → 输出”流水线**，以及视频里反复强调的那条**“界线”**（线上面 = Google 服务端，线下面 = 你的本机 Python 代码）放到一张图里看清：
 
 ```svg
-<svg viewBox="0 0 820 435" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="435" rx="12" fill="#f8fafc"/>
-  <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">图 2：2c 端到端输入输出流水线 &amp; “界线”上下数据流转</text>
+<svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
-  <!-- 线上面：Google / 模型服务端 -->
-  <rect x="20" y="46" width="780" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="36" y="70" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">【线上面：Google Gemini 服务端】 —— 网页搜索全程发生在这里，绝不越线</text>
+  <!-- 线上面：Google 服务端（焦点） -->
+  <rect x="0.6" y="0.6" width="718.8" height="154.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#1d6b52">线上面：Google Gemini 服务端（网页搜索全程发生在此，绝不越线）</text>
 
-  <!-- Google 请求箱 -->
-  <rect x="36" y="84" width="236" height="90" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
-  <text x="48" y="104" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">收到请求（输入给模型）</text>
-  <text x="48" y="123" font-family="sans-serif" font-size="11" fill="#334155">1. 用户问题："Did the Lakers..."</text>
-  <text x="48" y="140" font-family="sans-serif" font-size="11" fill="#334155">2. 说明书 + now() 当前日期时间</text>
-  <text x="48" y="157" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">3. 工具清单：google_search + 5 函数</text>
+  <rect x="14" y="42" width="212" height="100" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="64" font-size="12" font-weight="600" fill="#17211c">收到请求（输入给模型）</text>
+  <text x="26" y="84" font-size="10.5" fill="#56625b">1. 问题："Did the Lakers..."</text>
+  <text x="26" y="102" font-size="10.5" fill="#56625b">2. 说明书 + now() 当前日期</text>
+  <text x="26" y="122" font-size="10.5" font-weight="600" fill="#1d6b52">3. google_search + 5 函数</text>
 
-  <!-- 箭头 -->
-  <path d="M272 129 L302 129" stroke="#3b82f6" stroke-width="2" fill="none"/>
-  <polygon points="302,124 312,129 302,134" fill="#3b82f6"/>
+  <path d="M 230 92 H 248" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
-  <!-- Google 原地搜索 -->
-  <rect x="314" y="84" width="204" height="90" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
-  <text x="326" y="105" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">原地执行 Google 搜索</text>
-  <text x="326" y="124" font-family="sans-serif" font-size="11" fill="#064e3b">• 结合 now() 决定搜 2 个词</text>
-  <text x="326" y="141" font-family="sans-serif" font-size="11" fill="#064e3b">• Google 搜网页 → 模型读结果</text>
-  <text x="326" y="158" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">• 同一次请求内直接生成答案!</text>
+  <rect x="254" y="42" width="212" height="100" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="266" y="64" font-size="12" font-weight="600" fill="#1d6b52">原地执行 Google 搜索</text>
+  <text x="266" y="84" font-size="10.5" fill="#56625b">结合 now() 决定搜 2 个词</text>
+  <text x="266" y="102" font-size="10.5" fill="#56625b">服务端查网页 → 模型读结果</text>
+  <text x="266" y="122" font-size="10.5" font-weight="600" fill="#17211c">同一次请求内直接生成答案</text>
 
-  <!-- 箭头 -->
-  <path d="M518 129 L548 129" stroke="#10b981" stroke-width="2" fill="none"/>
-  <polygon points="548,124 558,129 548,134" fill="#10b981"/>
+  <path d="M 470 92 H 488" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
-  <!-- Google 返回 3 个零件 -->
-  <rect x="560" y="84" width="224" height="90" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.4"/>
-  <text x="572" y="104" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#5b21b6">一次吐回 3 个零件（输出）</text>
-  <text x="572" y="123" font-family="sans-serif" font-size="10.5" fill="#334155">① NativeToolCallPart (搜的词)</text>
-  <text x="572" y="140" font-family="sans-serif" font-size="10.5" fill="#334155">② NativeToolReturnPart (无链接)</text>
-  <text x="572" y="157" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#6d28d9">③ ToolCallPart(final_result)</text>
+  <rect x="494" y="42" width="212" height="100" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="506" y="64" font-size="12" font-weight="600" fill="#17211c">一次吐回 3 个零件（输出）</text>
+  <text x="506" y="84" font-size="10.5" fill="#56625b">1) NativeToolCall (搜索词)</text>
+  <text x="506" y="102" font-size="10.5" fill="#56625b">2) NativeToolReturn (无链接)</text>
+  <text x="506" y="122" font-size="10.5" font-weight="600" fill="#17211c">3) ToolCall(final_result)</text>
 
-  <!-- 界线虚线 -->
-  <line x1="20" y1="210" x2="800" y2="210" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7,5"/>
-  <rect x="295" y="198" width="230" height="24" rx="12" fill="#e2e8f0"/>
-  <text x="315" y="214" font-family="sans-serif" font-size="11" font-weight="bold" fill="#334155">════ 网络界线（请求与响应） ════</text>
-
-  <!-- 跨界箭头：左下发请求上去，右上拿回答下来 -->
-  <path d="M154 246 L154 182" stroke="#3b82f6" stroke-width="2.2" fill="none"/>
-  <polygon points="149,184 154,174 159,184" fill="#3b82f6"/>
-  <path d="M672 174 L672 238" stroke="#8b5cf6" stroke-width="2.2" fill="none"/>
-  <polygon points="667,236 672,246 677,236" fill="#8b5cf6"/>
+  <!-- 网络界线与跨界箭头 -->
+  <line x1="0" y1="188" x2="720" y2="188" stroke="#c9d3cd" stroke-width="1.2" stroke-dasharray="5 4" />
+  <text x="360" y="182" text-anchor="middle" font-size="11" fill="#56625b">网络界线（请求与响应）</text>
+  <path d="M 120 218 V 162" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="130" y="206" font-size="11" fill="#56625b">发出请求</text>
+  <path d="M 600 158 V 214" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="610" y="206" font-size="11" fill="#56625b">返回 3 零件</text>
 
   <!-- 线下面：本机 Python 代码 -->
-  <rect x="20" y="232" width="780" height="186" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
-  <text x="36" y="256" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">【线下面：本机 Python 代码】 —— 仅负责打包、跳过原生记录、发回 Telegram</text>
+  <rect x="0" y="220" width="720" height="184" rx="10" fill="#f3f6f4" />
+  <text x="14" y="246" font-size="12" font-weight="600" fill="#56625b">线下面：本机 Python 代码（打包请求、跳过原生记录、发回 Telegram）</text>
 
-  <!-- 左下：输入起点 -->
-  <rect x="36" y="270" width="232" height="132" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="48" y="290" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">① 外部输入与打包</text>
-  <text x="48" y="310" font-family="sans-serif" font-size="11" fill="#334155">• .env 配置 → main() 建 Deps</text>
-  <text x="48" y="328" font-family="sans-serif" font-size="10.5" fill="#64748b">  (Deps 留在本机，绝不发给 Google!)</text>
-  <text x="48" y="348" font-family="sans-serif" font-size="11" fill="#334155">• Telegram 收到主人消息</text>
-  <text x="48" y="366" font-family="sans-serif" font-size="11" fill="#334155">• poll_once() 调 agent.run()</text>
-  <text x="48" y="388" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#b45309">• [作业] web_search_tool(ctx) 控开关</text>
+  <rect x="14" y="260" width="212" height="130" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="282" font-size="12" font-weight="600" fill="#17211c">1. 外部输入与打包</text>
+  <text x="26" y="303" font-size="10.5" fill="#56625b">.env 配置 → main() 建 Deps</text>
+  <text x="26" y="321" font-size="10.5" fill="#56625b">Deps 留本机，绝不发给 Google</text>
+  <text x="26" y="339" font-size="10.5" fill="#56625b">Telegram 收消息 → agent.run</text>
+  <text x="26" y="362" font-size="10.5" fill="#8a4b12">[作业] web_search_tool 控开关</text>
 
-  <!-- 中下：最终输出给用户 -->
-  <rect x="292" y="270" width="232" height="132" rx="8" fill="#fefce8" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="304" y="290" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">③ 发回主人手机（最终输出）</text>
-  <text x="304" y="310" font-family="sans-serif" font-size="11" fill="#334155">• 视频版：只发 result.output.text</text>
-  <text x="304" y="328" font-family="monospace" font-size="10.5" fill="#1e293b">  "No, the Lakers lost 99-96."</text>
-  <text x="304" y="348" font-family="sans-serif" font-size="11" font-weight="bold" fill="#b45309">• [作业版] 调 searches(new_messages)</text>
-  <text x="304" y="366" font-family="sans-serif" font-size="10.5" fill="#78350f">  有搜索词时末尾空一行追加：</text>
-  <text x="304" y="384" font-family="monospace" font-size="10" fill="#78350f">  Searched: 词1; 词2</text>
+  <rect x="254" y="260" width="212" height="130" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="266" y="282" font-size="12" font-weight="600" fill="#17211c">3. 发回主人手机（终态）</text>
+  <text x="266" y="303" font-size="10.5" fill="#56625b">视频版：发 result.output.text</text>
+  <text x="266" y="321" font-size="9.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">"Lakers lost 99-96."</text>
+  <text x="266" y="343" font-size="10.5" fill="#8a4b12">[作业] searches(new_messages)</text>
+  <text x="266" y="362" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Searched: 词1; 词2</text>
 
-  <!-- 右下：CallToolsNode 验收 -->
-  <rect x="548" y="270" width="236" height="132" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
-  <text x="560" y="290" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#5b21b6">② CallToolsNode 验收 3 零件</text>
-  <text x="560" y="310" font-family="sans-serif" font-size="11" fill="#475569">• 零件① NativeToolCall → 跳过!</text>
-  <text x="560" y="328" font-family="sans-serif" font-size="11" fill="#475569">• 零件② NativeToolReturn → 跳过!</text>
-  <text x="560" y="346" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">• 零件③ final_result → 校验 Reply</text>
-  <text x="560" y="368" font-family="sans-serif" font-size="11" fill="#334155">交货 result（output + new_messages）</text>
-  <text x="560" y="388" font-family="sans-serif" font-size="10.5" fill="#dc2626">注意：usage.web_searches 误报为 0</text>
+  <path d="M 490 325 H 472" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
-  <!-- 右下 → 中下箭头 -->
-  <path d="M548 336 L532 336" stroke="#f59e0b" stroke-width="2" fill="none"/>
-  <polygon points="534,331 524,336 534,341" fill="#f59e0b"/>
+  <rect x="494" y="260" width="212" height="130" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="506" y="282" font-size="12" font-weight="600" fill="#17211c">2. CallToolsNode 验收</text>
+  <text x="506" y="303" font-size="10.5" fill="#56625b">NativeToolCall → 直接跳过</text>
+  <text x="506" y="321" font-size="10.5" fill="#56625b">NativeToolReturn → 直接跳过</text>
+  <text x="506" y="341" font-size="10.5" font-weight="600" fill="#1d6b52">final_result → 校验 Reply</text>
+  <text x="506" y="364" font-size="10.5" fill="#b42318">注意：usage.web_searches=0</text>
+
+  <text x="0" y="424" font-size="11" fill="#56625b">Deps 密钥永不跨线；agent.run() 交回的 result 同时包含 output 与 new_messages()。</text>
 </svg>
 ```
 
@@ -209,53 +199,63 @@ flowchart TD
 这是第 2c 集最具工程价值的实测发现（[视频 06:04](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02c?t=364) & [视频 06:45](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02c?t=405)）：
 
 ```svg
-<svg viewBox="0 0 820 305" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="305" rx="12" fill="#f8fafc"/>
-  <text x="24" y="32" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">图 4：Google 返回的 3 个零件解剖 &amp; Bug #15148 因果链</text>
+<svg viewBox="0 0 720 332" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
-  <!-- 上排：3 个零件 -->
-  <rect x="20" y="48" width="252" height="106" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="34" y="70" font-family="sans-serif" font-size="12" font-weight="bold" fill="#047857">零件 ① NativeToolCallPart</text>
-  <text x="34" y="90" font-family="monospace" font-size="10.5" fill="#334155">tool_name = 'web_search'</text>
-  <text x="34" y="108" font-family="monospace" font-size="10.5" fill="#334155">args = {'queries': [词1, 词2]}</text>
-  <text x="34" y="132" font-family="sans-serif" font-size="11" font-weight="bold" fill="#047857">✓ 唯一靠得住的账本（有搜索词）</text>
+  <!-- 上排：Google 返回的 3 个零件 -->
+  <rect x="0" y="0" width="720" height="134" rx="10" fill="#f3f6f4" />
+  <text x="14" y="25" font-size="12" font-weight="600" fill="#56625b">Google 一次返回的 3 个零件解剖</text>
 
-  <rect x="284" y="48" width="252" height="106" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="298" y="70" font-family="sans-serif" font-size="12" font-weight="bold" fill="#b45309">零件 ② NativeToolReturnPart</text>
-  <text x="298" y="90" font-family="monospace" font-size="10.5" fill="#334155">tool_name = 'web_search'</text>
-  <text x="298" y="108" font-family="monospace" font-size="9.8" fill="#78350f">content = {'search_suggestions': HTML}</text>
-  <text x="298" y="132" font-family="sans-serif" font-size="11" font-weight="bold" fill="#b45309">✗ 一条网页链接都没有！</text>
+  <rect x="14" y="38" width="220" height="82" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="26" y="58" font-size="12" font-weight="600" fill="#1d6b52">零件 1：NativeToolCallPart</text>
+  <text x="26" y="76" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">tool_name = 'web_search'</text>
+  <text x="26" y="92" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">args = {'queries': [...]}</text>
+  <text x="26" y="110" font-size="11" font-weight="600" fill="#1d6b52">唯一靠得住的搜索词账本</text>
 
-  <rect x="548" y="48" width="252" height="106" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
-  <text x="562" y="70" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6d28d9">零件 ③ ToolCallPart (交卷)</text>
-  <text x="562" y="90" font-family="monospace" font-size="10.5" fill="#334155">tool_name = 'final_result'</text>
-  <text x="562" y="108" font-family="monospace" font-size="10.5" fill="#334155">args = {'kind':'chat', 'text':...}</text>
-  <text x="562" y="132" font-family="sans-serif" font-size="11" fill="#5b21b6">因为回答是函数调用，而非纯文字</text>
+  <rect x="250" y="38" width="220" height="82" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="262" y="58" font-size="12" font-weight="600" fill="#17211c">零件 2：NativeToolReturnPart</text>
+  <text x="262" y="76" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">tool_name = 'web_search'</text>
+  <text x="262" y="92" font-size="9.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">content = {'search_suggestions'}</text>
+  <text x="262" y="110" font-size="11" font-weight="600" fill="#8a4b12">一条网页来源链接都没有</text>
 
-  <!-- 因果链盒子 -->
-  <rect x="20" y="172" width="780" height="116" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
-  <text x="36" y="196" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#b91c1c">为什么会连带引发两个坑？（对照实验已验证）</text>
+  <rect x="486" y="38" width="220" height="82" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="498" y="58" font-size="12" font-weight="600" fill="#17211c">零件 3：ToolCallPart（交卷）</text>
+  <text x="498" y="76" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">tool_name = 'final_result'</text>
+  <text x="498" y="92" font-size="10" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">args = {'kind':'chat', ...}</text>
+  <text x="498" y="110" font-size="11" fill="#56625b">回答是函数调用，非纯文字</text>
 
-  <rect x="36" y="208" width="222" height="66" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="46" y="228" font-family="sans-serif" font-size="11" font-weight="bold" fill="#991b1b">原因：输出是 Reply (工具调用)</text>
-  <text x="46" y="246" font-family="sans-serif" font-size="10.5" fill="#475569">• 用 Reply 跑 4 次 → 0 次发 metadata</text>
-  <text x="46" y="262" font-family="sans-serif" font-size="10.5" fill="#047857">• 改纯文本跑 1 次 → 带回 2 个来源!</text>
+  <!-- 向下连线 -->
+  <path d="M 360 138 V 170" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="372" y="159" font-size="11" fill="#56625b">结构化输出引发的因果链（对照实验已验证）</text>
 
-  <path d="M258 241 L286 241" stroke="#ef4444" stroke-width="2" fill="none"/>
-  <polygon points="286,236 296,241 286,246" fill="#ef4444"/>
+  <!-- 下排：因果链 -->
+  <rect x="0" y="178" width="720" height="128" rx="10" fill="#f3f6f4" />
+  <text x="14" y="203" font-size="12" font-weight="600" fill="#b42318">为什么会连带引发两个坑？（Issue #15148）</text>
 
-  <rect x="298" y="208" width="222" height="66" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="308" y="228" font-family="sans-serif" font-size="11" font-weight="bold" fill="#991b1b">后果 ①：缺 grounding metadata</text>
-  <text x="308" y="246" font-family="sans-serif" font-size="10.5" fill="#475569">Gemini 原本靠它把文字句子和网页对上</text>
-  <text x="308" y="262" font-family="sans-serif" font-size="10.5" fill="#475569">没发它 → 搜索结果里就没有网页链接</text>
+  <rect x="14" y="216" width="212" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="26" y="237" font-size="11.5" font-weight="600" fill="#17211c">原因：输出是 Reply 调用</text>
+  <text x="26" y="256" font-size="10.5" fill="#56625b">Reply 跑 4 次 → 0 次 metadata</text>
+  <text x="26" y="274" font-size="10.5" fill="#1d6b52">改纯文本跑 1 次 → 带回 2 来源</text>
 
-  <path d="M520 241 L548 241" stroke="#ef4444" stroke-width="2" fill="none"/>
-  <polygon points="548,236 558,241 548,246" fill="#ef4444"/>
+  <path d="M 230 254 H 248" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
-  <rect x="560" y="208" width="224" height="66" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="570" y="228" font-family="sans-serif" font-size="11" font-weight="bold" fill="#991b1b">后果 ②：usage 漏记 (#15148)</text>
-  <text x="570" y="246" font-family="sans-serif" font-size="10.5" fill="#475569">框架只从 metadata 里数搜索次数</text>
-  <text x="570" y="262" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#dc2626">实搜 2 词，usage 却报 0 → 必须自己数!</text>
+  <rect x="254" y="216" width="212" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="266" y="237" font-size="11.5" font-weight="600" fill="#8a4b12">后果 1：缺 grounding metadata</text>
+  <text x="266" y="256" font-size="10.5" fill="#56625b">原本靠它把句子和网页对上，</text>
+  <text x="266" y="274" font-size="10.5" fill="#56625b">缺失后结果里无来源链接。</text>
+
+  <path d="M 470 254 H 488" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+
+  <rect x="494" y="216" width="212" height="76" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="506" y="237" font-size="11.5" font-weight="600" fill="#b42318">后果 2：usage 漏记为 0</text>
+  <text x="506" y="256" font-size="10.5" fill="#56625b">框架只从 metadata 数搜索次数</text>
+  <text x="506" y="274" font-size="10.5" font-weight="600" fill="#b42318">实搜 2 词报 0 → 必须自己数</text>
+
+  <text x="0" y="326" font-size="11" fill="#56625b">基于 pydantic-ai v2.71.0 + google:gemini-3.8-flash 实测；须从 new_messages() 提取搜索词。</text>
 </svg>
 ```
 
@@ -288,38 +288,38 @@ sequenceDiagram
 真正的搜索只在 Google 服务器跑，而自动化单元测试要求**不联网、不要 API key**（[视频 07:56](https://buildautonomy.dev/zh/courses/pydantic-ai/ep02c?t=476)）：
 
 ```svg
-<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="270" rx="12" fill="#f8fafc"/>
-  <text x="24" y="32" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">图 6：离线测试方案对比 &amp; 2c 作业两大功能插槽</text>
+<svg viewBox="0 0 720 296" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左面板：TestModel vs FunctionModel -->
+  <rect x="0" y="0" width="352" height="270" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">为什么本集测试换掉了 TestModel？</text>
 
-  <!-- 左卡：TestModel vs FunctionModel -->
-  <rect x="20" y="48" width="380" height="206" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
-  <text x="36" y="72" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1e293b">为什么本集测试换掉了 TestModel？</text>
+  <rect x="14" y="42" width="324" height="96" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="64" font-size="12" font-weight="600" fill="#b42318">TestModel（models/test.py）</text>
+  <text x="28" y="86" font-size="11" fill="#56625b">框架自动替身，不支持任何原生工具；</text>
+  <text x="28" y="106" font-size="11" fill="#56625b">只要请求带着 WebSearchTool，直接报错拒绝。</text>
 
-  <rect x="34" y="84" width="352" height="66" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
-  <text x="46" y="104" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#dc2626">✗ TestModel（models/test.py:254-255）</text>
-  <text x="46" y="122" font-family="sans-serif" font-size="11" fill="#7f1d1d">框架自动替身，不支持任何原生工具；</text>
-  <text x="46" y="138" font-family="sans-serif" font-size="11" fill="#7f1d1d">只要请求带着 WebSearchTool，直接报错拒绝！</text>
+  <rect x="14" y="150" width="324" height="106" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="28" y="172" font-size="12" font-weight="600" fill="#1d6b52">FunctionModel（models/function.py）</text>
+  <text x="28" y="194" font-size="11" fill="#17211c">允许手写响应剧本，离线扮演 Google：</text>
+  <text x="28" y="214" font-size="10.5" fill="#56625b">按真实格式伪造 NativeToolCallPart（有词）</text>
+  <text x="28" y="234" font-size="10.5" fill="#56625b">+ NativeToolReturnPart（无来源）+ final_result。</text>
 
-  <rect x="34" y="160" width="352" height="80" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-  <text x="46" y="180" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#047857">✓ FunctionModel（models/function.py:255-260）</text>
-  <text x="46" y="198" font-family="sans-serif" font-size="11" fill="#065f46">允许手写“剧本 Script”扮演 Google：</text>
-  <text x="46" y="214" font-family="sans-serif" font-size="11" fill="#065f46">照着 Gemini 真实格式伪造 NativeToolCallPart(有词)</text>
-  <text x="46" y="230" font-family="sans-serif" font-size="11" fill="#065f46">+ NativeToolReturnPart(无来源) + final_result。</text>
+  <!-- 右面板：2c 作业两个插槽 -->
+  <rect x="368" y="0" width="352" height="270" rx="10" fill="#f3f6f4" />
+  <text x="382" y="26" font-size="12" font-weight="600" fill="#56625b">2c 作业：流水线插入的两个新零件</text>
 
-  <!-- 右卡：2c 作业两个插槽 -->
-  <rect x="420" y="48" width="380" height="206" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
-  <text x="436" y="72" font-family="sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">2c 作业：往流水线里插入的两个新零件</text>
+  <rect x="382" y="42" width="324" height="96" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="64" font-size="11.5" font-weight="600" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#17211c">Part 1: searches(messages)</text>
+  <text x="396" y="86" font-size="11" fill="#56625b">输入：result.new_messages()（拿完答案后）</text>
+  <text x="396" y="106" font-size="11" fill="#56625b">输出：去重保序搜索词 → 末尾追加 Searched: 行</text>
 
-  <rect x="434" y="84" width="352" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-  <text x="446" y="104" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">Part 1：searches(messages) -&gt; list[str]</text>
-  <text x="446" y="122" font-family="sans-serif" font-size="11" fill="#1e3a8a">输入：result.new_messages()（拿完答案后）</text>
-  <text x="446" y="140" font-family="sans-serif" font-size="11" fill="#1e3a8a">输出：去重保序搜索词 → poll_once 追加 Searched: 行</text>
+  <rect x="382" y="150" width="324" height="106" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="396" y="172" font-size="12" font-weight="600" fill="#17211c">Part 2：WEB_SEARCH 开关（on / off）</text>
+  <text x="396" y="194" font-size="10.5" fill="#56625b">WebSearch(native=web_search_tool) 请求前调用</text>
+  <text x="396" y="214" font-size="10.5" fill="#56625b">ctx.deps.web_search 为 True 返工具，False 返 None</text>
+  <text x="396" y="236" font-size="10.5" fill="#8a4b12">非法环境变量值在 main() 启动前直接抛 ValueError</text>
 
-  <rect x="434" y="166" width="352" height="74" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="446" y="186" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">Part 2：WEB_SEARCH 开关（on / off）</text>
-  <text x="446" y="204" font-family="sans-serif" font-size="11" fill="#78350f">WebSearch(native=web_search_tool) 每次请求前调用</text>
-  <text x="446" y="222" font-family="sans-serif" font-size="11" fill="#78350f">ctx.deps.web_search 为 True 返工具，False 返 None</text>
+  <text x="0" y="290" font-size="11" fill="#56625b">原生工具在云端执行；离线单测检验的是本机对消息记录的解析与运行时开关控制。</text>
 </svg>
 ```
 

@@ -63,82 +63,92 @@ source: Antigravity
 ## 3. 架构图：三层验证体系与瑞士奶酪流水线
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430">
-  <rect x="0" y="0" width="820" height="430" fill="#ffffff"/>
+<svg viewBox="0 0 720 462" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+    <marker id="headMuted" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#56625b" />
+    </marker>
+  </defs>
 
-  <!-- Title -->
-  <text x="410" y="30" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold" fill="#1e293b">always-on-assistant 评测体系与瑞士奶酪质检流水线</text>
-
-  <!-- Left column: Frozen Fixture Environment -->
-  <rect x="24" y="54" width="210" height="150" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="129" y="78" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">冻结假环境 (Deps 注入)</text>
-  <text x="38" y="102" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 假日历: 常规/重复/全天/东京时区</text>
-  <text x="38" y="122" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 假邮箱: FakeIMAP (含注入/长邮件)</text>
-  <text x="38" y="142" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 临时 SQLite: 模拟断电重启与 /new</text>
-  <text x="38" y="162" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 显式注入时钟: 杜绝午夜漂移</text>
-  <text x="38" y="186" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#1e40af">零真实隐私泄露 · 100% 可复现</text>
-
-  <!-- Middle box: Agent Under Test -->
-  <rect x="284" y="74" width="210" height="110" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="389" y="100" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#15803d">被测助理 (bot.py + 真模型)</text>
-  <text x="389" y="122" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">google:gemini-3.8-flash</text>
-  <text x="389" y="142" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">每题跑 k 次 Trial (--repeat k)</text>
-  <text x="389" y="164" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#166534">产出完整 Transcript + 真实 Outcome</text>
+  <!-- Row 1 Left: Frozen Fixture Environment -->
+  <rect x="0" y="0" width="222" height="158" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">冻结假环境</text>
+  <text x="208" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Deps 注入</text>
+  <rect x="14" y="42" width="194" height="102" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="64" font-size="11" fill="#17211c">假日历：常规 / 重复 / 跨时区</text>
+  <text x="28" y="84" font-size="11" fill="#17211c">假邮箱：FakeIMAP 注入长文</text>
+  <text x="28" y="104" font-size="11" fill="#17211c">临时 SQLite：重启与 /new</text>
+  <text x="28" y="128" font-size="11" fill="#56625b">显式时钟 · 零隐私泄露</text>
 
   <!-- Arrow Left -> Middle -->
-  <line x1="234" y1="129" x2="278" y2="129" stroke="#64748b" stroke-width="1.8"/>
-  <path d="M 274 124 L 284 129 L 274 134 Z" fill="#64748b"/>
+  <path d="M 226 79 H 248" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
 
-  <!-- Right column: Artifacts & Meta-Eval -->
-  <rect x="544" y="54" width="252" height="150" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-  <text x="670" y="78" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#a16207">黑匣子产物与离线元评测</text>
-  <text x="558" y="102" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 秒级 JSON: 含完整 ToolReturn/重试</text>
-  <text x="558" y="122" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• --export-csv: Open/Axial 人工标注表</text>
-  <text x="558" y="142" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• 状态转移失败热力图 (From → In)</text>
-  <text x="558" y="162" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#334155">• --compare: 单变量消融 diff</text>
-  <text x="558" y="186" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#854d0e">pytest (130 passed): 反向喂假回复测 Grader</text>
+  <!-- Row 1 Middle: Agent Under Test -->
+  <rect x="254" y="0" width="208" height="158" rx="10" fill="#f3f6f4" />
+  <text x="268" y="26" font-size="12" font-weight="600" fill="#56625b">被测助理</text>
+  <text x="448" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">bot.py</text>
+  <rect x="268" y="42" width="180" height="46" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="282" y="62" font-size="12.5" font-weight="600" fill="#17211c">真模型跑 k 次 Trial</text>
+  <text x="282" y="79" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">gemini-3.8-flash</text>
+  <rect x="268" y="98" width="180" height="46" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="282" y="118" font-size="12.5" font-weight="600" fill="#17211c">产出运行证据</text>
+  <text x="282" y="135" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Transcript + Outcome</text>
 
   <!-- Arrow Middle -> Right -->
-  <line x1="494" y1="129" x2="538" y2="129" stroke="#64748b" stroke-width="1.8"/>
-  <path d="M 534 124 L 544 129 L 534 134 Z" fill="#64748b"/>
+  <path d="M 466 79 H 488" fill="none" stroke="#56625b" stroke-width="1.2" marker-end="url(#headMuted)" />
+
+  <!-- Row 1 Right: Artifacts & Offline Meta-Eval -->
+  <rect x="494" y="0" width="226" height="158" rx="10" fill="#f3f6f4" />
+  <text x="508" y="26" font-size="12" font-weight="600" fill="#56625b">黑匣子产物与离线分析</text>
+  <rect x="508" y="42" width="198" height="102" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="522" y="64" font-size="11" fill="#17211c">JSON：含 ToolReturn 与重试</text>
+  <text x="522" y="84" font-size="11" fill="#17211c">--export-csv 人工标注表</text>
+  <text x="522" y="104" font-size="11" fill="#17211c">状态转移热力图 (From → In)</text>
+  <text x="522" y="128" font-size="11" fill="#56625b">--compare 单变量消融 diff</text>
 
   <!-- Arrow Middle -> Swiss Cheese -->
-  <line x1="389" y1="184" x2="389" y2="220" stroke="#64748b" stroke-width="1.8"/>
-  <path d="M 384 216 L 389 226 L 394 216 Z" fill="#64748b"/>
+  <path d="M 358 164 V 198" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="370" y="185" font-size="11" fill="#56625b">送入 4 层质检流水线</text>
 
-  <!-- Swiss Cheese 4-layer Graders -->
-  <rect x="24" y="228" width="772" height="92" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-  <text x="410" y="250" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">瑞士奶酪 4 层质检流水线 (Swiss Cheese Graders)</text>
+  <!-- Row 2 Focal Panel: Swiss Cheese 4-Layer Graders -->
+  <rect x="0.6" y="206.6" width="718.8" height="112.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="14" y="232" font-size="12" font-weight="600" fill="#1d6b52">瑞士奶酪 4 层质检流水线</text>
+  <text x="706" y="232" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Swiss Cheese Graders</text>
 
-  <rect x="40" y="262" width="174" height="46" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="127" y="281" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold" fill="#1d4ed8">1. 代码 Grader</text>
-  <text x="127" y="298" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">类型/工具/防反写/防否定</text>
+  <rect x="14" y="250" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="273" font-size="12.5" font-weight="600" fill="#17211c">1. 代码 Grader</text>
+  <text x="28" y="292" font-size="11" fill="#56625b">类型 · 工具 · 防否定</text>
 
-  <rect x="228" y="262" width="174" height="46" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="315" y="281" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold" fill="#15803d">2. Outcome &amp; Session</text>
-  <text x="315" y="298" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">未读标志/重启持久化/不重查</text>
+  <rect x="190" y="250" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="204" y="273" font-size="12.5" font-weight="600" fill="#17211c">2. Outcome 状态</text>
+  <text x="204" y="292" font-size="11" fill="#56625b">未读标志 · 重启持久化</text>
 
-  <rect x="416" y="262" width="174" height="46" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
-  <text x="503" y="281" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">3. Budget &amp; 安全边界</text>
-  <text x="503" y="298" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">请求上限/注入/只读/搜索隐私</text>
+  <rect x="366" y="250" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="380" y="273" font-size="12.5" font-weight="600" fill="#17211c">3. Budget 与安全</text>
+  <text x="380" y="292" font-size="11" fill="#8a4b12">请求上限 · 注入 · 只读</text>
 
-  <rect x="604" y="262" width="176" height="46" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.2"/>
-  <text x="692" y="281" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold" fill="#7e22ce">4. 校准二元 LLM Judge</text>
-  <text x="692" y="298" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#475569">喂 ToolReturn · 算 TPR/TNR</text>
+  <rect x="542" y="250" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="556" y="273" font-size="12.5" font-weight="600" fill="#17211c">4. 二元 LLM Judge</text>
+  <text x="556" y="292" font-size="11" fill="#56625b">喂 ToolReturn 算校准</text>
 
-  <!-- Bottom Split: Regression vs Capability -->
-  <line x1="250" y1="320" x2="250" y2="346" stroke="#64748b" stroke-width="1.8"/>
-  <path d="M 245 342 L 250 352 L 255 342 Z" fill="#64748b"/>
-  <line x1="570" y1="320" x2="570" y2="346" stroke="#64748b" stroke-width="1.8"/>
-  <path d="M 565 342 L 570 352 L 575 342 Z" fill="#64748b"/>
+  <!-- Fork to Regression / Capability -->
+  <path d="M 360 320 V 342 H 176 V 360" fill="none" stroke="#17211c" stroke-width="1.2" marker-end="url(#headInk)" />
+  <path d="M 360 342 H 544 V 360" fill="none" stroke="#17211c" stroke-width="1.2" marker-end="url(#headInk)" />
+  <text x="372" y="335" font-size="11" fill="#56625b">按成熟度分层门禁</text>
 
-  <rect x="60" y="354" width="340" height="58" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-  <text x="230" y="377" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold" fill="#b91c1c">Regression 回归集 (12 题 · CI 红线门禁)</text>
-  <text x="230" y="397" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#7f1d1d">核心能力须接近 100%，任意退化直接 exit 1 阻断</text>
+  <!-- Row 3 Bottom Split -->
+  <rect x="0.6" y="368.6" width="350.8" height="64.8" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="14" y="393" font-size="12.5" font-weight="600" fill="#b42318">Regression 回归集（12 题 · CI 红线门禁）</text>
+  <text x="14" y="414" font-size="11" fill="#56625b">核心能力须接近 100%，任意退化直接 exit 1 阻断</text>
 
-  <rect x="420" y="354" width="340" height="58" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
-  <text x="590" y="377" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold" fill="#6d28d9">Capability 能力集 (10 题 · 爬坡靶子)</text>
-  <text x="590" y="397" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#4c1d95">多轮/安全/长邮件/只读边界；失败不卡 CI，攻克后毕业</text>
+  <rect x="368.6" y="368.6" width="350.8" height="64.8" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="382" y="393" font-size="12.5" font-weight="600" fill="#17211c">Capability 能力集（10 题 · 爬坡靶子）</text>
+  <text x="382" y="414" font-size="11" fill="#56625b">多轮 / 安全 / 只读边界；失败不卡 CI，攻克后毕业</text>
+
+  <text x="0" y="456" font-size="11" fill="#56625b">离线 pytest 元评测（130 passed）：反向喂假回复验证 Grader 本身不漏放。</text>
 </svg>
 ```
 

@@ -60,38 +60,48 @@ sequenceDiagram
   * **`timeout=40`（自己电脑 `httpx` 的最大耐心）**：比 30 秒多留 10 秒给网络延迟，正常情况下永远不会触发；只有真断网卡死超过 40 秒才会报错断开。如果设得比 30 秒短（如 20 秒），自己会先没耐心报 `ReadTimeout`。
 
 ```svg
-<svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="260" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="720" height="296" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">长轮询双闹钟时间轴对比</text>
+  <text x="706" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">getUpdates(30s) · httpx(40s)</text>
 
-  <!-- 场景1 -->
-  <rect x="20" y="18" width="780" height="70" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
-  <text x="36" y="40" font-family="sans-serif" font-size="13" font-weight="bold" fill="#047857">场景 A：第 5 秒来了新消息（立刻返回，绝不等满 30 秒）</text>
-  <path d="M40 62 L210 62" stroke="#10b981" stroke-width="4" fill="none"/>
-  <circle cx="40" cy="62" r="5" fill="#10b981"/>
-  <circle cx="210" cy="62" r="5" fill="#10b981"/>
-  <text x="40" y="80" font-family="sans-serif" font-size="11" fill="#475569">0s 拨通 getUpdates</text>
-  <text x="195" y="80" font-family="sans-serif" font-size="11" fill="#047857">5s 消息到达 → 秒回并处理 → 立刻开启下一轮</text>
+  <!-- 场景 A（焦点：正常秒回） -->
+  <rect x="14" y="42" width="692" height="74" rx="6" fill="#ffffff" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="28" y="64" font-size="12.5" font-weight="600" fill="#1d6b52">场景 A：第 5 秒来了新消息（立刻返回，不等满 30 秒）</text>
+  <line x1="28" y1="84" x2="508" y2="84" stroke="#c9d3cd" stroke-width="1" />
+  <line x1="28" y1="84" x2="88" y2="84" stroke="#1d6b52" stroke-width="3" />
+  <line x1="28" y1="78" x2="28" y2="90" stroke="#1d6b52" stroke-width="1.5" />
+  <line x1="88" y1="78" x2="88" y2="90" stroke="#1d6b52" stroke-width="1.5" />
+  <line x1="388" y1="80" x2="388" y2="88" stroke="#c9d3cd" stroke-width="1" />
+  <line x1="508" y1="80" x2="508" y2="88" stroke="#c9d3cd" stroke-width="1" />
+  <text x="28" y="104" font-size="11" fill="#56625b">0s 拨通</text>
+  <text x="88" y="104" font-size="11" fill="#1d6b52">5s 消息到达 → 秒回并处理 → 立刻开启下一轮</text>
 
-  <!-- 场景2 -->
-  <rect x="20" y="98" width="780" height="70" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="36" y="120" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">场景 B：30 秒没人发消息（正常回空列表 []，不休息立刻重拨；1 分钟仅发 2 次请求）</text>
-  <path d="M40 142 L430 142" stroke="#3b82f6" stroke-width="4" fill="none"/>
-  <path d="M430 142 L570 142" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" fill="none"/>
-  <circle cx="40" cy="142" r="5" fill="#3b82f6"/>
-  <circle cx="430" cy="142" r="5" fill="#3b82f6"/>
-  <circle cx="570" cy="142" r="5" fill="#94a3b8"/>
-  <text x="40" y="160" font-family="sans-serif" font-size="11" fill="#475569">0s 同时启动双闹钟</text>
-  <text x="370" y="160" font-family="sans-serif" font-size="11" fill="#1d4ed8">30s Telegram 回 []，马上重拨</text>
-  <text x="545" y="160" font-family="sans-serif" font-size="11" fill="#64748b">40s httpx 兜底(未触发)</text>
+  <!-- 场景 B（正常空返） -->
+  <rect x="14" y="126" width="692" height="74" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="148" font-size="12.5" font-weight="600" fill="#17211c">场景 B：30 秒没人发消息（回空列表 [] 后立刻重拨，1 分钟仅 2 次请求）</text>
+  <line x1="28" y1="168" x2="388" y2="168" stroke="#17211c" stroke-width="3" />
+  <line x1="388" y1="168" x2="508" y2="168" stroke="#56625b" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="28" y1="162" x2="28" y2="174" stroke="#17211c" stroke-width="1.5" />
+  <line x1="388" y1="162" x2="388" y2="174" stroke="#17211c" stroke-width="1.5" />
+  <line x1="508" y1="162" x2="508" y2="174" stroke="#56625b" stroke-width="1.2" />
+  <text x="28" y="188" font-size="11" fill="#56625b">0s 双闹钟同启</text>
+  <text x="318" y="188" font-size="11" fill="#17211c">30s 回 [] 立刻重拨</text>
+  <text x="508" y="188" font-size="11" fill="#56625b">40s httpx 兜底（未触发）</text>
 
-  <!-- 场景3 -->
-  <rect x="20" y="178" width="780" height="66" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="36" y="200" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b45309">反例：如果把 httpx 超时设成 20s（小于 30s），自己会先急眼报错</text>
-  <path d="M40 222 L290 222" stroke="#ef4444" stroke-width="4" fill="none"/>
-  <path d="M290 222 L430 222" stroke="#fde68a" stroke-width="3" stroke-dasharray="5,4" fill="none"/>
-  <circle cx="290" cy="222" r="5" fill="#ef4444"/>
-  <text x="245" y="238" font-family="sans-serif" font-size="11" fill="#dc2626">20s 客户端报 ReadTimeout 崩溃</text>
-  <text x="438" y="226" font-family="sans-serif" font-size="11" fill="#92400e">30s Telegram 原本还在乖乖守着</text>
+  <!-- 反例（客户端超时过短） -->
+  <rect x="14" y="210" width="692" height="74" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="232" font-size="12.5" font-weight="600" fill="#b42318">反例：把 httpx 超时设成 20s（小于 30s），客户端先急眼报错</text>
+  <line x1="28" y1="252" x2="268" y2="252" stroke="#b42318" stroke-width="3" />
+  <line x1="268" y1="252" x2="388" y2="252" stroke="#8a4b12" stroke-width="1.4" stroke-dasharray="4 3" />
+  <line x1="28" y1="246" x2="28" y2="258" stroke="#b42318" stroke-width="1.5" />
+  <line x1="268" y1="246" x2="268" y2="258" stroke="#b42318" stroke-width="1.5" />
+  <line x1="388" y1="246" x2="388" y2="258" stroke="#8a4b12" stroke-width="1.2" />
+  <text x="28" y="272" font-size="11" fill="#56625b">0s 拨通</text>
+  <text x="180" y="272" font-size="11" fill="#b42318">20s 报 ReadTimeout 崩溃</text>
+  <text x="388" y="272" font-size="11" fill="#8a4b12">30s 服务器原本还在守着</text>
+
+  <text x="0" y="316" font-size="11" fill="#56625b">原则：客户端 httpx 超时必须大于 getUpdates 的 timeout（通常多留 10 秒吸收网络抖动）。</text>
 </svg>
 ```
 

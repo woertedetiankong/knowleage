@@ -81,45 +81,60 @@ if __name__ == '__main__':
 学习时把知识拆成**你写的外层**与**框架干的内层**，源码只是用来“祛魅”（证明背后没有黑魔法）：
 
 ```svg
-<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="820" height="270" rx="12" fill="#f8fafc"/>
+<svg viewBox="0 0 720 304" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="headInk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#17211c" />
+    </marker>
+  </defs>
 
-  <!-- 外层卡片 -->
-  <rect x="24" y="20" width="772" height="96" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
-  <rect x="24" y="20" width="772" height="30" rx="10" fill="#eff6ff"/>
-  <text x="44" y="40" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1d4ed8">第一层：你写的业务代码（bot.py · 32 行，先掌握这个就够用）</text>
-  <rect x="44" y="62" width="165" height="40" rx="8" fill="#f0f9ff" stroke="#93c5fd"/>
-  <text x="126" y="87" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">1. 定义表格 Reply</text>
-  <rect x="228" y="62" width="175" height="40" rx="8" fill="#f0f9ff" stroke="#93c5fd"/>
-  <text x="315" y="87" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">2. 创建 Agent 绑定表</text>
-  <rect x="422" y="62" width="175" height="40" rx="8" fill="#f0f9ff" stroke="#93c5fd"/>
-  <text x="509" y="87" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">3. 动态注入当前时间</text>
-  <rect x="616" y="62" width="160" height="40" rx="8" fill="#f0f9ff" stroke="#93c5fd"/>
-  <text x="696" y="87" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0f172a">4. run_sync 拿对象</text>
+  <!-- 第一层：业务代码 -->
+  <rect x="0" y="0" width="720" height="114" rx="10" fill="#f3f6f4" />
+  <text x="14" y="26" font-size="12" font-weight="600" fill="#56625b">第一层：你写的业务代码（先掌握这层就够用）</text>
+  <text x="706" y="26" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">bot.py · 32 lines</text>
 
-  <!-- 箭头 -->
-  <path d="M410 118 L410 146" stroke="#64748b" stroke-width="2" fill="none"/>
-  <path d="M404 140 L410 148 L416 140" stroke="#64748b" stroke-width="2" fill="none"/>
+  <rect x="14" y="44" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="67" font-size="12.5" font-weight="600" fill="#17211c">1. 定义表格 Reply</text>
+  <text x="28" y="86" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Reply(BaseModel)</text>
 
-  <!-- 内层卡片 -->
-  <rect x="24" y="152" width="772" height="98" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
-  <rect x="24" y="152" width="772" height="30" rx="10" fill="#ecfdf5"/>
-  <text x="44" y="172" font-family="sans-serif" font-size="14" font-weight="bold" fill="#047857">第二层：Pydantic AI 框架“大总管”在幕后干的活（源码只是为了看清原理）</text>
-  <rect x="44" y="194" width="170" height="42" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
-  <text x="129" y="213" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#065f46">翻译表格说明</text>
-  <text x="129" y="229" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Reply → final_result</text>
+  <rect x="190" y="44" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="204" y="67" font-size="12.5" font-weight="600" fill="#17211c">2. 创建 Agent</text>
+  <text x="204" y="86" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">output_type=Reply</text>
 
-  <rect x="232" y="194" width="170" height="42" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
-  <text x="317" y="213" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#065f46">打包寄给大模型</text>
-  <text x="317" y="229" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">指令+时间+消息+说明书</text>
+  <rect x="366" y="44" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="380" y="67" font-size="12.5" font-weight="600" fill="#17211c">3. 注入当前时间</text>
+  <text x="380" y="86" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">@agent.instructions</text>
 
-  <rect x="420" y="194" width="170" height="42" rx="8" fill="#f0fdf4" stroke="#6ee7b7"/>
-  <text x="505" y="213" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#065f46">Pydantic 质检转换</text>
-  <text x="505" y="229" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">字符串 → datetime 对象</text>
+  <rect x="542" y="44" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="556" y="67" font-size="12.5" font-weight="600" fill="#17211c">4. 同步调用拿对象</text>
+  <text x="556" y="86" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">run_sync → Reply</text>
 
-  <rect x="608" y="194" width="168" height="42" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="692" y="213" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#92400e">错单自动打回重填</text>
-  <text x="692" y="229" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">默认最多重试 1 次</text>
+  <!-- 层间连接 -->
+  <path d="M 360 120 V 154" fill="none" stroke="#17211c" stroke-width="1.4" marker-end="url(#headInk)" />
+  <text x="372" y="142" font-size="11" fill="#56625b">交给框架编排执行</text>
+
+  <!-- 第二层：框架幕后工作（焦点面板） -->
+  <rect x="0.6" y="162.6" width="718.8" height="112.8" rx="10" fill="#f3f6f4" stroke="#1d6b52" stroke-width="1.2" />
+  <text x="14" y="188" font-size="12" font-weight="600" fill="#1d6b52">第二层：Pydantic AI 框架在幕后干的活（源码只为看清原理）</text>
+  <text x="706" y="188" text-anchor="end" font-size="11" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">pydantic-ai v2.71.0</text>
+
+  <rect x="14" y="206" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="28" y="229" font-size="12.5" font-weight="600" fill="#17211c">翻译表格说明</text>
+  <text x="28" y="248" font-size="10.5" font-family="'SF Mono', Menlo, Consolas, monospace" fill="#56625b">Reply → final_result</text>
+
+  <rect x="190" y="206" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="204" y="229" font-size="12.5" font-weight="600" fill="#17211c">打包寄给大模型</text>
+  <text x="204" y="248" font-size="11" fill="#56625b">指令 · 时间 · 消息 · 说明</text>
+
+  <rect x="366" y="206" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="380" y="229" font-size="12.5" font-weight="600" fill="#17211c">Pydantic 质检转换</text>
+  <text x="380" y="248" font-size="11" fill="#56625b">字符串 → datetime</text>
+
+  <rect x="542" y="206" width="164" height="56" rx="6" fill="#ffffff" stroke="#c9d3cd" />
+  <text x="556" y="229" font-size="12.5" font-weight="600" fill="#17211c">错单自动打回重填</text>
+  <text x="556" y="248" font-size="11" fill="#8a4b12">默认最多重试 1 次</text>
+
+  <text x="0" y="298" font-size="11" fill="#56625b">日常开发只写第一层；排查校验报错或扩展字段约束时，再对照第二层回看源码。</text>
 </svg>
 ```
 
