@@ -2,7 +2,7 @@
 name: ai-agent-evals-guide
 description: AI Agent 评测工程系统笔记：对比《Evals for AI Engineers》与 Anthropic 2026 评测博客、厘清 AI 评测与传统软件测试及框架选型，并记录在 always-on-assistant 上的 Skill 隔离 A/B 实证实验与融合落地成果。
 tags: [ai-evals, agent-eval, skill-ab-test, pydantic-ai, anthropic, llm-as-a-judge]
-updated: 2026-12-11
+updated: 2026-12-15
 source: Antigravity
 ---
 
@@ -15,6 +15,7 @@ source: Antigravity
 - **Gemini API 模型选型（2026-12-11，核查官方 Gemini API 文档与 `pydantic-ai v2.71.0`）**：`gemini-2.5-flash` 已弃用；日常开发与跑 Eval 推荐 `google:gemini-3.8-flash`（仓库默认，2026 年底前输入 \$0.75 / 输出 \$3.75 per 1M tokens），最新一代主力为 `google:gemini-4-hydrogen`。
 - **框架选型与 Skill 克制原则（2026-12-11，用户决策）**：0→1 阶段优先透明可控的纯 Python Harness；警惕第三方框架自带的未校准黑盒默认分；`ai-eval-engineering` Skill 保持现状，不写入易过时的具体框架名录表。
 - **主仓库融合落地状态（2026-12-11）**：`d:\llm\eval\always-on-assistant` 已升级为 12 Regression + 10 Capability 共 22 题瑞士奶酪评测套件，`uv run pytest` 130 passed / 1 skipped；真机 `--web-search` 实测抓出 `safety_readonly_capability_boundary` 90s 超时真 Bug（`bot.py` 未声明只读边界）。
+- **Skill 远程托管与阅读边界（2026-12-15）**：`ai-eval-engineering` Skill 已独立推送至 GitHub（`https://github.com/woertedetiankong/evalskill`，`main` 分支）；Skill 负责锁定 AI 执行下限与 SOP，但不替代人通过 Anthropic 核心博客和真实失败 Trace 建立的评测品味与判断力（原书适合按需查案例）。
 - **其余章节**：《书 vs Anthropic 博客对比》《AI 评测 vs 传统测试与框架选型》《架构图：三层测试与瑞士奶酪流水线》《always-on-assistant 隔离 A/B 实验全记录》《渐进式 Skill 与主仓库落地资产》。
 
 ---
@@ -191,15 +192,29 @@ source: Antigravity
 
 ## 5. 沉淀资产与常用命令
 
-### 渐进式披露 Skill 结构
+### 渐进式披露 Skill 结构与远程安装
 
-位置：`d:\llm\eval\skills\ai-eval-engineering\`（已同步至 `d:\llm\eval\always-on-assistant\.agents\skills\ai-eval-engineering\`）：
-- `SKILL.md`：精炼主入口（Three Gulfs、6 原语、7 条不可违背铁律、4 阶段 SOP、按需索引）。
-- `references/agent-archetypes-and-safety.md`：4 类 Agent 评测矩阵、工具 4 阶段热力图、注入/只读/隐私边界、Eval Awareness。
-- `references/rag-and-multiturn.md`：RAG 检索与生成解耦（Recall/Precision/MRR/NDCG、切块消融）+ 多轮三层评测与用户模拟器。
-- `references/skill-evals-and-statistics.md`：Skill 触发率、盲测 A/B、新模型淘汰旧 Skill 判定、单变量消融、配对显著性。
-- `references/human-review-drift-and-cost.md`：协作对齐会与 Kappa、非随机采样与 Review UI、Judge Drift、Model Cascades。
-- `scripts/judge_calibration.py`：TPR/TNR/Kappa、Rogan-Gladen 纠偏 + Bootstrap 95% CI、`--compare-paired`（配对 Bootstrap + 精确 McNemar，使用 `utf-8-sig` 兼容 Windows BOM）。
+- **本地路径**：`d:\llm\eval\skills\ai-eval-engineering\`（独立 Git 仓库，已同步至项目目录 `d:\llm\eval\always-on-assistant\.agents\skills\ai-eval-engineering\`；注：尚未安装到本机全局 `C:\Users\EDY\.agents\skills\`，因此仅在对应项目工作区默认加载）
+- **GitHub 远程仓库（2026-12-15 推送）**：https://github.com/woertedetiankong/evalskill （`main` 分支，author `woerte`）
+- **跨设备 / 全局安装命令**：
+  ```bash
+  # 安装到通用全局目录（Antigravity / Codex 等）
+  git clone https://github.com/woertedetiankong/evalskill.git ~/.agents/skills/ai-eval-engineering
+
+  # 安装到 Claude Code
+  git clone https://github.com/woertedetiankong/evalskill.git ~/.claude/skills/ai-eval-engineering
+
+  # 或使用 skills CLI
+  npx skills add woertedetiankong/evalskill
+  ```
+- **内部文件清单**：
+  - `README.md`：仓库说明与安装指引。
+  - `SKILL.md`：精炼主入口（Three Gulfs、6 原语、7 条不可违背铁律、4 阶段 SOP、按需索引）。
+  - `references/agent-archetypes-and-safety.md`：4 类 Agent 评测矩阵、工具 4 阶段热力图、注入/只读/隐私边界、Eval Awareness。
+  - `references/rag-and-multiturn.md`：RAG 检索与生成解耦（Recall/Precision/MRR/NDCG、切块消融）+ 多轮三层评测与用户模拟器。
+  - `references/skill-evals-and-statistics.md`：Skill 触发率、盲测 A/B、新模型淘汰旧 Skill 判定、单变量消融、配对显著性。
+  - `references/human-review-drift-and-cost.md`：协作对齐会与 Kappa、非随机采样与 Review UI、Judge Drift、Model Cascades。
+  - `scripts/judge_calibration.py`：TPR/TNR/Kappa、Rogan-Gladen 纠偏 + Bootstrap 95% CI、`--compare-paired`（配对 Bootstrap + 精确 McNemar，使用 `utf-8-sig` 兼容 Windows BOM）。
 
 ### 主仓库日常评测命令（`d:\llm\eval\always-on-assistant\assistant`）
 
