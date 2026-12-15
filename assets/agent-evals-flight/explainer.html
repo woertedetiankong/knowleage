@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机票真的订好了吗？ · 三张图读懂 Agent 评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102b43;--blue:#155bc5;--red:#b73818;--green:#007458;--line:#cedae2;--muted:#4c6579;--mono:Consolas,monospace;color:var(--ink);background:#f4f6f5;font:17px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+body,h1,h2,p,figure{margin:0}
+main{max-width:960px;margin:auto;padding:24px 28px 54px}
+header,footer,.row,.choice,.bar,.score,.result{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{font-weight:700;font-size:16px;margin-bottom:18px}
+.code{font:700 15px var(--mono);letter-spacing:1.4px}
+header .code{color:var(--blue);display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:24px;transform:skew(-24deg);background:linear-gradient(90deg,#1859b4 0 25%,transparent 25% 36%,#3889da 36% 61%,transparent 61% 72%,#79c8ed 72%)}
+figure{width:100%;position:relative;background:#c4e6fa;border-radius:20px;overflow:hidden;isolation:isolate;min-height:260px;aspect-ratio:3.18}
+figure svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+figcaption{padding:4% 5%;font-weight:700}
+h1{font-size:clamp(30px,5.1vw,49px);line-height:1.3;letter-spacing:-.045em;margin:8px 0}
+figcaption span{font-size:clamp(17px,2.3vw,21px)}
+.jet{animation:glide 1.8s cubic-bezier(.18,.76,.32,1) both}
+@keyframes glide{from{transform:translate(-250px,83px)}}
+section{background:white;margin-top:22px;border:1px solid #d7e1e7;border-radius:20px;overflow:hidden;--pad:clamp(20px,4vw,38px);padding:var(--pad) var(--pad) 0}
+h2{display:flex;align-items:baseline;gap:15px;font-size:clamp(23px,3.3vw,30px);line-height:1.4;letter-spacing:-.02em}
+h2 i{font:700 .8em var(--mono);color:var(--blue)}
+.sub{color:var(--muted);margin:9px 0 24px}
+button,input{font:inherit;cursor:pointer;accent-color:var(--blue)}
+button{border:0;background:none;border-radius:9px;color:#42596e;font-size:16px;font-weight:bold;padding:7px 17px;line-height:1.55}
+button:hover{color:var(--blue);background:#e0eafa}
+button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:0 2px 5px #0e293324}
+.choice{flex-shrink:0;padding:4px;background:#edf2f6;gap:3px;border-radius:12px}
+.row{margin:20px 0;flex-wrap:wrap}
+.ticket{display:grid;grid-template-columns:1fr 1fr;background:#f0f6ff;border:1px solid #cfdeef;border-radius:13px;position:relative}
+.ticket>div{padding:22px 8%}
+.ticket>div+div{border-left:2px dashed #b0c6e4;background:#fff4ed;border-radius:0 13px 13px 0}
+.ticket.ok>div+div{background:#e9f8f2}
+.ticket:before,.ticket:after{content:"";background:white;border:1px solid #cfdeef;border-radius:50%;position:absolute;left:50%;transform:translateX(-50%);width:22px;height:22px}
+.ticket:before{top:-13px;clip-path:inset(50% 0 0)}
+.ticket:after{bottom:-13px;clip-path:inset(0 0 50%)}
+.key{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600;font-size:16px}
+.key svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticket strong{display:block;font-size:clamp(20px,3vw,27px);margin-top:8px;line-height:1.5}
+.bad{color:var(--red)}.good{color:var(--green)}
+.result{margin:24px calc(-1 * var(--pad)) 0;padding:17px var(--pad);background:#f5f8fb;justify-content:flex-start;font-size:18px;font-weight:600;border-top:1px solid #e1e9f0}
+.result:before{content:'↳';color:var(--blue);font:700 24px var(--mono)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.score>div{color:var(--blue);padding-left:17px;border-left:4px solid}
+.score>div+div{color:var(--red);border-left-style:dashed}
+.score span{display:block;font-weight:700}
+.score b{font:700 clamp(30px,5vw,44px)/1.15 var(--mono);letter-spacing:-2px}
+#chart{width:100%;display:block;margin:15px 0 0;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.bar{background:#eff5fc;padding:12px 18px;border-radius:12px;gap:18px;flex-wrap:wrap;font-weight:700}
+.bar output{color:var(--blue);font:700 22px var(--mono)}
+input{flex:auto;min-width:100px;width:30%;height:28px;margin:0}
+#play{color:var(--blue);padding:5px}
+.run{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.run>div{border:1px solid var(--line);padding:18px 22px;border-radius:14px}
+.run strong{font-size:20px}
+.run p{font-size:16px;color:var(--muted)}
+.run b{font:700 25px var(--mono)}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 12px}
+.cells span{display:flex;flex-direction:column;align-items:center;background:#e6f6f0;color:var(--green);padding:8px 0 10px;font-weight:bold;border-radius:9px;font-size:16px}
+.cells span.off{color:#546579;background:#edf1f5}
+.cells span.lost{color:var(--red);background:#ffede4}
+.cells i{font:700 26px/1.3 "Segoe UI Symbol",sans-serif}
+.pulse{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:.42;transform:translateY(6px)}}
+footer{margin:24px 0 0;flex-wrap:wrap;color:var(--muted);font-size:15px}
+a{color:var(--blue);text-underline-offset:4px}
+.embed,.embed body{background:transparent}
+.embed main{padding:0;max-width:none}
+.embed header,.embed footer,.embed figure,[hidden]{display:none}
+.embed section{margin:0;border-radius:12px}
+@media(max-width:670px){
+main{padding:14px 10px 32px}
+header{font-size:14px;margin:0 5px 12px}
+header .code{font-size:13px}
+figure{min-height:235px}
+figure svg{width:137%;left:-35%;top:30%;height:70%}
+figure{background:linear-gradient(#a1d7ff,#b9e2ff 30%,#b9e2ff)}
+.ticket strong{overflow-wrap:anywhere}
+@media(max-width:420px){.ticket{grid-template-columns:1fr}.ticket>div+div{border-left:none;border-top:2px dashed #b0c6e4;border-radius:0 0 13px 13px}.ticket:before,.ticket:after{display:none}.ticket>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 10px}.ticket>div strong{margin-top:0;font-size:16px}}
+figcaption{padding:16px 18px}
+h1{margin:0 0 4px}
+section{--pad:16px;margin-top:14px}
+h2{gap:9px;font-size:22px}
+.row{gap:10px;margin:16px 0}
+.sub{margin-bottom:16px}
+.run{grid-template-columns:1fr;gap:10px;margin-top:16px}
+.run>div{padding:12px}
+.ticket>div{padding:15px 8%}
+.ticket strong{font-size:18px}
+.key{font-size:15px;gap:5px}
+.key svg{width:19px}
+.choice{width:100%}
+button{flex:1;padding:7px 4px}
+.result{font-size:16px;align-items:baseline;line-height:1.6;margin-top:16px}
+.score{gap:8px}
+.score>div{padding-left:9px}
+.score span{font-size:16px}
+.score small{display:block;font-size:15px}
+.bar{gap:10px;padding:9px 10px}
+#play{flex:none}
+.bar input{width:100%;order:3}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main>
+<header><span class="code"><i class="logo"></i>AGENT EVALS</span><span>图解笔记　·　订票篇</span></header>
+<figure>
+<figcaption><h1>机票真的订好了吗？</h1><span>用一次订票，读懂 AI Agent 评测</span></figcaption>
+<svg viewBox="0 0 900 284" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e2ff"/><stop offset=".78" stop-color="#fdf6de"/></linearGradient>
+<linearGradient id="ridge" x2=".9" y2=".3"><stop stop-color="#4f99c5"/><stop offset="1" stop-color="#1b5899"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" opacity=".34"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V284H0Z"/><path fill="url(#grid)" d="M0 0H900V284H0Z"/>
+<circle cx="750" cy="110" r="72" fill="#ffb351"/>
+<path fill="#fffcf1" d="M420 125h144q-10-9-33-7-13-27-35-9-12-5-20 6-39 2-56 10M786 72h127V51q-33-33-56 0-28-8-37 12Z M98 185h217q-21-8-52-8-19-32-43-10-29-14-48 8Z"/>
+<path fill="#9ac7de" d="M0 153l76 37 36-6 101 39 142-53 41 9 78-33 55 20 69-27 61 28 89-22 52 20 100-60v179H0Z"/>
+<path fill="url(#ridge)" d="M0 172l134 38 68 20 71-12 146-26 54 4 97-37 34 8 61-41 78 41 47-8 110-74v199H0Z"/>
+<path fill="#effaff" d="M563 165l7-6 34 8 61-41 78 41-54-17-8 3-15-15-29 25 3-12-36 20zM790 159l110-74v28l-17 11 5-18-41 36 8-14z"/>
+<path fill="#194775" d="M0 197l73 10 92 30 155 18 153-29 100-26 39 9 95-33 58 13 135-53v148H0Z"/>
+<path fill="#102e50" d="M0 227l95 15 36-3 95 15 123 10 119 20H0ZM440 284l183-46 76-8 120-40 81-3v97Z"/>
+<g class="jet"><g transform="translate(688 84) rotate(-18)">
+<path stroke="white" opacity=".9" stroke-width="2.4" d="M-62 -5H-483M-62 3H-491"/>
+<path fill="#12375c" d="M-33 -6L-79 -23H-90L-68 -3V5L-90 19H-76L-32 8Z"/>
+<path fill="#235c9f" d="M22 1L-34 -54H-49L-12 4Z"/>
+<path fill="white" d="M-81 0L-49 -6H47Q64 -6 73 4Q71 12 45 13H-16Q-51 12 -81 0"/>
+<path fill="#1a4579" d="M48 -4L59 -3L66 1H51ZM-78 1L-90 -25H-76L-48 1"/>
+<path fill="#ec642d" d="M-73 1L-83 -22H-77L-49 1Z"/>
+<path stroke="#164875" stroke-width="3" stroke-dasharray="3 4" d="M-45 1H43"/>
+<path fill="#11345b" d="M-3 8H26L-39 51H-55Z"/>
+<path fill="#fafcfb" d="M-7 7H24L-42 47H-55Z"/>
+<path fill="#15427c" d="M-6 19H16V29H-6Q-14 24 -6 19Z"/>
+</g></g></svg>
+</figure>
+<section id="order">
+<h2><i>01</i>它说订好了，怎么验？</h2>
+<p class="sub">切换下单状态，看看评分怎么变。</p>
+<div class="ticket" id="ticket">
+<div><span class="key"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Agent 回复</span><strong>“机票已订好”</strong></div>
+<div><span class="key"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>订单库</span><strong id="record" class="bad">查无订单</strong></div>
+</div>
+<div class="row"><div class="choice" aria-label="模拟下单结果"><button aria-pressed="true">下单失败</button><button aria-pressed="false">下单成功</button></div><b id="verdict" class="bad" aria-live="polite">✕　未通过</b></div>
+<p class="result">先查订单是否存在、信息是否正确。失败了，再翻操作记录找原因。</p>
+</section>
+<section id="trials">
+<h2><i>02</i>一次成功，次次成功？</h2>
+<p class="sub">每次独立，成功率 75%。拖动滑杆，比较两种概率。</p>
+<div class="score" aria-live="polite">
+<div><span>至少成功一次 <small>pass@k</small></span><b id="once">98.4%</b></div>
+<div><span>每次都成功 <small>pass^k</small></span><b id="every">42.2%</b></div>
+</div>
+<svg id="chart" role="img" aria-label="尝试次数从一到十，至少成功一次的概率上升，每次都成功的概率下降"></svg>
+<div class="bar"><label for="k">试 <output id="count">3</output> 次</label><input type="range" min="1" max="10" value="3" id="k"><button id="play">▶ 演示</button></div>
+<p class="result">允许重试，订成一次就够，看蓝线。每笔订单都得成功，看红线。</p>
+</section>
+<section id="release">
+<h2><i>03</i>总分没变，可以上线吗？</h2>
+<p class="sub">新版学会了改签，却不会退票了。</p>
+<div class="row"><div class="choice" aria-label="切换版本"><button aria-pressed="false">旧版</button><button aria-pressed="true">新版</button></div><b>总分　4 / 6　≈ 67%</b></div>
+<div class="run" aria-live="polite">
+<div><div class="row" style="margin:0"><strong>回归集</strong><b id="reg"></b></div><p>以前会的，还会吗？</p><div class="cells" id="familiar"></div><strong id="oldMsg"></strong></div>
+<div><div class="row" style="margin:0"><strong>能力集</strong><b id="cap"></b></div><p>以前难的，有进步吗？</p><div class="cells" id="hard"></div><strong id="newMsg"></strong></div>
+</div>
+<p class="result">先修好退票。等改签稳定后，把它移入回归集，每版都测。</p>
+</section>
+<footer><span>订票情节与 6 道测试题为示例。概率按独立试验计算。</span><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic 原文 ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scene=location.hash.slice(1).split('&')[0];
+const sections=[...document.querySelectorAll('section')];
+if(sections.some(s=>s.id===scene)){
+ document.documentElement.className='embed';
+ for(const s of sections)s.hidden=s.id!==scene;
+ const report=()=>parent.postMessage({type:'mdtool-explainer',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*');
+ new ResizeObserver(report).observe(document.querySelector('main'));window.addEventListener('load',report);
+}
+function switcher(id,fn){
+ const buttons=[...$(id).querySelectorAll('button')];
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(t=>t.setAttribute('aria-pressed',t===b));
+  fn(i);
+ });
+}
+function set(id,msg,color){
+ const el=$(id);el.textContent=msg;el.className=color||'';
+ void el.offsetWidth;el.classList.add('pulse');
+}
+switcher('order',ok=>{
+ $('ticket').classList.toggle('ok',!!ok);
+ set('record',ok?'订单匹配，已确认':'查无订单',ok?'good':'bad');
+ set('verdict',ok?'✓　通过':'✕　未通过',ok?'good':'bad');
+});
+function release(n){
+ set('reg',n?'2 / 3':'3 / 3',n?'bad':'good'); set('cap',n?'2 / 3':'1 / 3',n?'good':'');
+ set('oldMsg',n?'退票失败，暂缓上线':'原有功能全部通过',n?'bad':'good');
+ set('newMsg',n?'改签通过，多做对一题':'仅候补通过',n?'good':'');
+ function cells(id,names,states){
+  $(id).innerHTML=names.map((name,i)=>'<span class="'+(states[i]?'':id==='familiar'?'lost':'off')+(i===1?' pulse':'')+'"><i aria-label="'+(states[i]?'通过':'失败')+'">'+(states[i]?'✓':'×')+'</i>'+name+'</span>').join('');
+ }
+ cells('familiar',['订票','退票','查单'],[1,!n,1]);cells('hard',['候补','改签','联程'],[1,n,0]);
+}
+release(1);switcher('release',release);
+const graph=$('chart'),slider=$('k');
+let timer=null;
+function plot(){
+ const w=graph.clientWidth;if(!w)return;
+ const l=52,r=w-13,top=16,h=w<520?162:202;
+ const x=k=>l+(r-l)*(k-1)/9,y=p=>top+h*(1-p);
+ const k=+slider.value, a=i=>1-.25**i,b=i=>.75**i;
+ const percent=p=>p>.9995?'>99.9%':(p*100).toFixed(1)+'%';
+ $('count').textContent=k;$('once').textContent=percent(a(k));$('every').textContent=percent(b(k));
+ graph.setAttribute('height',h+62);
+ let svg='';
+ for(const p of [1,.75,.5,.25,0]){
+  svg+='<path d="M'+l+' '+y(p)+'H'+r+'" stroke="#d9e3ec"/><text x="43" y="'+(y(p)+5)+'" text-anchor="end" fill="#4c6579" font-size="15">'+p*100+'%</text>';
+ }
+ svg+='<path d="M'+x(k)+' '+top+'V'+y(0)+'" stroke="#59758a" stroke-dasharray="3 4"/>';
+ for(let i=1;i<=10;i++){
+  if(i===k)svg+='<rect x="'+(x(i)-13)+'" y="'+(h+22)+'" width="26" height="27" rx="7" fill="#102b43"/>';
+  svg+='<text x="'+x(i)+'" y="'+(h+41)+'" text-anchor="middle" font-size="16" fill="'+(i===k?'#fff':'#4c6579')+'">'+i+'</text>';
+ }
+ for(const f of [a,b]){
+  const color=f===a?'#155bc5':'#b73818';
+  const pts=Array.from({length:10},(_,j)=>x(j+1)+','+y(f(j+1)));
+  svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linejoin="round" '+(f===b?'stroke-dasharray="8 5"':'')+' points="'+pts.join(' ')+'"/>';
+  for(let i=1;i<=10;i++)svg+='<circle cx="'+x(i)+'" cy="'+y(f(i))+'" r="'+(i===k?(k===1&&f===a?10:7):3.3)+'" fill="'+color+'" stroke="white" stroke-width="'+(i===k?2:1)+'"/>';
+ }
+ graph.innerHTML=svg;
+}
+new ResizeObserver(plot).observe(graph);
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 演示'}
+slider.oninput=()=>{stop();plot()};
+graph.onclick=e=>{
+ stop();slider.value=1+Math.round(9*(e.clientX-graph.getBoundingClientRect().left-52)/(graph.clientWidth-65));plot();
+};
+$('play').onclick=()=>{
+ if(timer!==null){stop();return}
+ slider.value=1;plot();$('play').textContent='Ⅱ 暂停';
+ timer=setInterval(()=>{slider.stepUp();plot();if(+slider.value===10)stop()},950);
+};
+plot();
+</script></html>
