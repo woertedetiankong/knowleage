@@ -15,4 +15,5 @@
 
 ## AI 评测工程（Evals）
 - [[ai-agent-evals-guide]] — AI Agent 评测工程全景指南：对比《Evals for AI Engineers》与 Anthropic 2026 评测博客、厘清 AI 评测与传统测试及框架选型，并记录 `always-on-assistant` 上 `ai-eval-engineering` Skill 隔离 A/B 实验（0/10 vs 5/10 vs 10/10）与融合版 22 题瑞士奶酪评测落地（`topics/ai-evals/ai-agent-evals-guide.md`）
+- [[demystifying-agent-evals]] — Anthropic《Demystifying evals for AI agents》动画图解：将全文压缩为 8 个带双轨动画、AI 指令模板与验收方法的动态评测概念（`Outcome verification`、`pass@k vs pass^k`、`Capability vs Regression`、`Balanced problem sets`、`Isolated trial environment`、`Grade outcomes, not paths`、`Transcript review`、`Eval saturation`）（`topics/ai-evals/demystifying-agent-evals.md`）
 
